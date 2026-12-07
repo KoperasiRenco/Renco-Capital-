@@ -89,10 +89,34 @@
   };
 })();
 </script>
-<meta name="rc-build" content="20261116-pwa-fs-v1">
+<meta name="rc-build" content="20261208-berkah-ikon-v2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://ipwho.is https://api.bigdatacloud.net https://cwtoqrxakgaawqgyxhjz.supabase.co wss://cwtoqrxakgaawqgyxhjz.supabase.co https://api.rss2json.com https://api.allorigins.win https://corsproxy.io https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<style id="rc-tampilan-seragam">
+:root{color-scheme:only light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+</style>
+<script id="rc-lebar-seragam">
+/* Tampilan seragam di semua HP: tata letak selalu digambar selebar RC_LEBAR px,
+   lalu browser memperbesar/memperkecilnya sesuai layar. Ganti angka ini bila
+   HP acuan punya lebar lain (umumnya 360, 390, 393, atau 412).
+   Tablet, laptop, dan posisi miring (landscape) tidak diubah. */
+(function(){
+  var RC_LEBAR=360;
+  var m=document.querySelector('meta[name="viewport"]'); if(!m) return;
+  var asli=m.getAttribute('content');
+  function atur(){
+    var pendek=Math.min(screen.width,screen.height);
+    var tegak=window.matchMedia('(orientation: portrait)').matches;
+    var isi=(pendek<600&&tegak) ? 'width='+RC_LEBAR+', user-scalable=no, viewport-fit=cover' : asli;
+    if(m.getAttribute('content')!==isi) m.setAttribute('content',isi);
+  }
+  atur();
+  window.addEventListener('orientationchange',function(){ setTimeout(atur,250); });
+})();
+</script>
 <meta name="theme-color" content="#1a472a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16388,9 +16412,7 @@ if(l&&sh){var m='url("'+l.src+'")';sh.style.webkitMaskImage=m;sh.style.maskImage
     <button class="nav-item active" onclick="navTo('home')" data-nav="home">
       <div class="nav-indicator"></div>
       <span class="nav-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
       </span>
       <span class="nav-label">Beranda</span>
     </button>
@@ -16399,12 +16421,7 @@ if(l&&sh){var m='url("'+l.src+'")';sh.style.webkitMaskImage=m;sh.style.maskImage
     <button class="nav-item" onclick="navTo('nasabah')" data-nav="nasabah">
       <div class="nav-indicator"></div>
       <span class="nav-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M19 4.5c1.2 1 2 2.5 2 4.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
-          <path d="M20.5 2.5c2 1.5 3.2 3.8 3.2 6.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
-        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3 2.7-4.8 5.5-4.8s5.1 1.8 5.5 4.8"/><path d="M16 5.8a3 3 0 0 1 0 5.4M17.5 14.6c1.8.6 2.9 2 3.1 4.4"/></svg>
       </span>
       <span class="nav-label">Nasabah</span>
     </button>
@@ -16413,7 +16430,7 @@ if(l&&sh){var m='url("'+l.src+'")';sh.style.webkitMaskImage=m;sh.style.maskImage
     <button class="nav-item" onclick="navTo('keuangan')" data-nav="keuangan">
       <div class="nav-indicator"></div>
       <span class="nav-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.5" y="7" width="17" height="12.5" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M20.5 11.5h-4a2 2 0 0 0 0 4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.8" cy="13.5" r=".9" fill="currentColor"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v2.5"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.8"/><path d="M20.5 12h-4a2 2 0 0 0 0 4h4"/></svg>
       </span>
       <span class="nav-label">Keuangan</span>
     </button>
@@ -16424,13 +16441,7 @@ if(l&&sh){var m='url("'+l.src+'")';sh.style.webkitMaskImage=m;sh.style.maskImage
     <button class="nav-item" onclick="navTo('forum')" data-nav="forum">
       <div class="nav-indicator"></div>
       <span class="nav-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
-          <path d="M7 12a5 5 0 0 1 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M17 12a5 5 0 0 1-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M4.5 12a7.5 7.5 0 0 1 7.5-7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-          <path d="M19.5 12a7.5 7.5 0 0 1-7.5 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a9.8 9.8 0 0 0 0 14M19 5a9.8 9.8 0 0 1 0 14"/></svg>
       </span>
       <span class="nav-label">Semeton®</span>
     </button>
@@ -16439,12 +16450,7 @@ if(l&&sh){var m='url("'+l.src+'")';sh.style.webkitMaskImage=m;sh.style.maskImage
     <button class="nav-item" onclick="rpNavIconTap()" data-nav="rencoPay">
       <div class="nav-indicator"></div>
       <span class="nav-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M2 10h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <rect x="5" y="14" width="4" height="2" rx="1" fill="currentColor" opacity="0.55"/>
-          <rect x="11" y="14" width="3" height="2" rx="1" fill="currentColor" opacity="0.35"/>
-        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M6.5 15h3"/></svg>
       </span>
       <span class="nav-label">RencoPay</span>
     </button>
@@ -32188,10 +32194,28 @@ function _keuFixOddSpan() {
       + '#keuKambingAd .kk-dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}#keuKambingAd .kk-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:all .25s}#keuKambingAd .kk-dots i.on{width:16px;border-radius:99px;background:#f4d67a}'
       + '#keuKambingAd .keu-ad-tag{position:absolute;top:6px;right:8px;font-size:7.5px;font-weight:700;letter-spacing:.4px;color:#fff;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:99px;line-height:1.3;z-index:2}'
       + '#keuKambingAd .kk-adm{position:absolute;left:8px;top:8px;z-index:3;display:flex;gap:6px}#keuKambingAd .kk-adm button{border:0;border-radius:99px;padding:5px 10px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;color:#14532d;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.25)}'
-      + '#keuKambingAd .kk-del{position:absolute;right:8px;bottom:8px;z-index:3;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;cursor:pointer}';
+      + '#keuKambingAd .kk-del{position:absolute;right:8px;bottom:8px;z-index:3;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;cursor:pointer}'
+      + '#keuKambingAd{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}'
+      + '#keuKambingAd .kk-s img{pointer-events:none;-webkit-user-drag:none}'
+      + '#keuKambingAd .kk-learn{position:absolute;left:10px;bottom:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:8px 14px 8px 15px;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.2px;line-height:1.1;color:#14340f;cursor:pointer;background:linear-gradient(135deg,#fbe38f,#f4c542);box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.55);animation:kkLearnPulse 2.6s ease-in-out infinite}'
+      + '#keuKambingAd .kk-learn b{font-size:15px;line-height:1;font-weight:900}'
+      + '#keuKambingAd .kk-learn.kk-cover{left:51%;right:3.5%;bottom:13.5%;height:16%;min-height:30px;justify-content:center;padding:0 8px;border-radius:99px;font-size:clamp(11px,3.3vw,14px);color:#f9e9a6;background:linear-gradient(135deg,#0b3a1e,#17692f);box-shadow:0 0 0 2px #f4c542,0 4px 12px rgba(0,0,0,.4);animation:none}'
+      + '#keuKambingAd .kk-learn:active{transform:scale(.95)}'
+      + '@keyframes kkLearnPulse{0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.55)}50%{box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 5px rgba(244,197,66,.45)}}'
+      + '@media (prefers-reduced-motion:reduce){#keuKambingAd .kk-learn{animation:none}}'
+      + '#keuKambInfo{position:fixed;inset:0;z-index:2147483050;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,20,12,.62);opacity:0;transition:opacity .2s}#keuKambInfo.on{opacity:1}'
+      + '#keuKambInfo .kki-card{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#1c2b22;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(24px);transition:transform .25s;box-shadow:0 -10px 40px rgba(0,0,0,.35)}#keuKambInfo.on .kki-card{transform:none}'
+      + '#keuKambInfo .kki-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}#keuKambInfo .kki-ic{flex:0 0 46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0f3f24,#1d7a45);display:flex;align-items:center;justify-content:center;font-size:24px}'
+      + '#keuKambInfo .kki-t{font-size:18px;font-weight:900;color:#0f3f24;line-height:1.2}#keuKambInfo .kki-s{font-size:12.5px;color:#5f7568;margin-top:2px}'
+      + '#keuKambInfo .kki-r{display:flex;gap:11px;padding:10px 0;border-top:1px solid #e6efe9}#keuKambInfo .kki-r i{font-style:normal;font-size:22px;flex:0 0 28px;text-align:center}#keuKambInfo .kki-r b{display:block;font-size:14px;color:#14532d;margin-bottom:2px}#keuKambInfo .kki-r span{font-size:13px;line-height:1.5;color:#44564b}'
+      + '#keuKambInfo .kki-n{margin-top:6px;padding:10px 12px;border-radius:12px;background:#fbf6dc;border:1px solid #efe2a3;font-size:12px;line-height:1.5;color:#6b5a10}'
+      + '#keuKambInfo .kki-b{display:flex;gap:10px;margin-top:14px}#keuKambInfo .kki-b button{flex:1;border:0;border-radius:14px;padding:13px 10px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}#keuKambInfo .kki-b .x{background:#eaf0ec;color:#2f4a3b}#keuKambInfo .kki-b .go{flex:1.6;color:#fff;background:linear-gradient(135deg,#0f3f24,#1d7a45)}'
+      + 'html.renco-dark #keuKambInfo .kki-card{background:#101813;color:#e4efe8}html.renco-dark #keuKambInfo .kki-t,html.renco-dark #keuKambInfo .kki-r b{color:#bfe8cf}html.renco-dark #keuKambInfo .kki-s,html.renco-dark #keuKambInfo .kki-r span{color:#a9bdb1}html.renco-dark #keuKambInfo .kki-r{border-color:#22332a}html.renco-dark #keuKambInfo .kki-b .x{background:#1d2b23;color:#cfe3d8}html.renco-dark #keuKambInfo .kki-n{background:#2a2410;border-color:#4a3f17;color:#e8d98f}';
     document.head.appendChild(st);
   }
-  function _buka(){ var ad = window.RENCO_KEU_AD || window.RENCO_KEU_AD_DEFAULT || {}; if (window.SBK && typeof window.SBK.open === 'function') window.SBK.open({ promo: ad.promo || 'aqiqah' }); }
+  function _go(){ var ad = window.RENCO_KEU_AD || window.RENCO_KEU_AD_DEFAULT || {}; if (window.SBK && typeof window.SBK.open === 'function') window.SBK.open({ promo: ad.promo || 'aqiqah' }); else _say('Simpanan Berkah belum siap, coba lagi sebentar'); }
+  var _tapT = 0;
+  function _buka(){ var n = Date.now(); if (n - _tapT < 450) return; _tapT = n; window.keuKambInfo(); }
   function _esc(s){ return String(s).replace(/"/g, '%22'); }
   function _timerStart(){
     if (_timer) clearInterval(_timer);
@@ -32213,13 +32237,14 @@ function _keuFixOddSpan() {
     box.innerHTML = '<div class="kk-track">' + slides.map(function(s, i){
         return '<div class="kk-s" role="button" tabindex="0" aria-label="Kambing Jantan Renco — pelajari program Aqiqah &amp; Qurban"><img src="' + _esc(s.img) + '" alt="' + _esc(def.alt || 'Iklan Kambing Jantan Renco') + '" draggable="false" decoding="async"' + (i === 0 ? '' : ' loading="lazy"') + '></div>'; }).join('') + '</div>'
       + '<span class="keu-ad-tag">Iklan</span>'
+      + '<button type="button" class="kk-learn' + (list.length ? '' : ' kk-cover') + '" data-a="learn" aria-label="Pelajari Program Simpanan Berkah">Pelajari Program <b>→</b></button>'
       + '<div class="kk-dots"' + (slides.length > 1 ? '' : ' style="display:none"') + '>' + slides.map(function(_, i){ return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'
       + (adm ? '<div class="kk-adm"><button type="button" data-a="add">＋ Tambah</button><button type="button" data-a="hemat">⚡ Hemat kuota</button></div>' + (list.length ? '<button type="button" class="kk-del" data-a="del" title="Hapus slide ini">✕</button>' : '') : '');
     var tr = box.querySelector('.kk-track'), dots = box.querySelectorAll('.kk-dots i'), cur = 0;
     tr.addEventListener('scroll', function(){ var n = Math.round(tr.scrollLeft / (tr.clientWidth || 1)); if (n !== cur){ cur = n; Array.prototype.forEach.call(dots, function(d, k){ d.classList.toggle('on', k === n); }); } }, { passive: true });
     box.addEventListener('click', function(e){
       var b = e.target.closest && e.target.closest('button[data-a]');
-      if (b){ e.stopPropagation(); var a = b.getAttribute('data-a'); if (a === 'add') window.keuKambAdd(); else if (a === 'hemat') window.rencoHematKuota(); else if (a === 'del' && list[cur]) window.keuKambDel(list[cur].id); return; }
+      if (b){ e.stopPropagation(); var a = b.getAttribute('data-a'); if (a === 'learn') _buka(); else if (a === 'add') window.keuKambAdd(); else if (a === 'hemat') window.rencoHematKuota(); else if (a === 'del' && list[cur]) window.keuKambDel(list[cur].id); return; }
       if (e.target.closest && e.target.closest('.kk-s')) _buka();
     });
     box.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('kk-s')){ e.preventDefault(); _buka(); } });
@@ -32269,6 +32294,32 @@ function _keuFixOddSpan() {
       if (typeof window.rencoMigrasiGambarKeStorage === 'function') await window.rencoMigrasiGambarKeStorage();
       window.keuKambRender();
     }catch(e){ alert('Gagal: ' + (e && e.message ? e.message : e)); }
+  };
+  /* Lembar penjelasan singkat Simpanan Berkah (dibuka dari tombol "Pelajari Program" atau ketuk iklan) */
+  window.keuKambInfo = function(){
+    if (document.getElementById('keuKambInfo')) return;
+    _css();
+    var adm = _adm();
+    var el = document.createElement('div'); el.id = 'keuKambInfo'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Tentang Simpanan Berkah');
+    el.innerHTML = '<div class="kki-card">'
+      + '<div class="kki-h"><div class="kki-ic">🌱</div><div><div class="kki-t">Simpanan Berkah</div><div class="kki-s">Menabung dengan tenang, bertumbuh penuh berkah</div></div></div>'
+      + '<div class="kki-r"><i>🎯</i><div><b>Menabung sesuai tujuan</b><span>Pilih tujuan Anda: Aqiqah, Qurban, Pendidikan, Rumah, atau kebutuhan keluarga. Boleh punya beberapa tujuan sekaligus.</span></div></div>'
+      + '<div class="kki-r"><i>🔓</i><div><b>Fleksibel &amp; tanpa denda</b><span>Tanpa setoran tetap dan tanpa jangka waktu. Setor atau tarik kapan saja, tanpa denda.</span></div></div>'
+      + '<div class="kki-r"><i>🛡️</i><div><b>Dana tetap milik Anda</b><span>Berupa titipan anggota yang dijamin kembali penuh oleh koperasi, dan tercatat jelas di riwayat Anda.</span></div></div>'
+      + '<div class="kki-r"><i>🐐</i><div><b>Khusus Aqiqah &amp; Qurban</b><span>Pilih kambing dari katalog Kambing Jantan Renco. Harganya menjadi target tabungan Anda.</span></div></div>'
+      + '<div class="kki-n">Target dana dan waktu hanya alat perencanaan, bukan kewajiban. Tidak ada imbal hasil tetap yang dijanjikan.</div>'
+      + '<div class="kki-b"><button type="button" class="x" data-k="x">Tutup</button><button type="button" class="go" data-k="go">' + (adm ? 'Buka Menu Simpanan Berkah' : 'Mulai Menabung') + '</button></div>'
+      + '</div>';
+    function tutup(cb){ document.removeEventListener('keydown', onKey, true); el.classList.remove('on'); setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); if (typeof cb === 'function') cb(); }, 200); }
+    function onKey(e){ if (e.key === 'Escape') tutup(); }
+    el.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button[data-k]');
+      if (b){ if (b.getAttribute('data-k') === 'go') tutup(_go); else tutup(); return; }
+      if (e.target === el) tutup();
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add('on'); });
   };
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) _timerStart(); });
 })();
@@ -98229,7 +98280,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
   'use strict';
   var TAB = 'simpanan-berkah';
   var TUJUAN = [
-    {k:'aqiqah', n:'Aqiqah', i:'🐐'}, {k:'qurban', n:'Qurban', i:'🕌'}, {k:'pendidikan', n:'Pendidikan', i:'🎓'},
+    {k:'aqiqah', n:'Aqiqah', i:'👶'}, {k:'qurban', n:'Qurban', i:'🐐'}, {k:'pendidikan', n:'Pendidikan', i:'🎓'},
     {k:'rumah', n:'Pembangunan Rumah', i:'🏡'}, {k:'keluarga', n:'Kebutuhan Keluarga', i:'👨‍👩‍👧'}, {k:'lainnya', n:'Tujuan Lainnya', i:'🌟'}
   ];
   var METODE = {sukarela:'Dari Simpanan Sukarela (otomatis)', tunai:'Setoran tunai ke pengurus', transfer:'Transfer / kanal pembayaran', rencopay:'RENCO Payment System', migrasi:'Migrasi'};
@@ -98351,7 +98402,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
   function ov(html){ closeOv(); var o=document.createElement('div'); o.id='sbkOv'; o.className='sbk-ov'; o.innerHTML='<div class="sbk-sheet">'+html+'</div>'; o.addEventListener('click',function(e){ if(e.target===o) closeOv(); }); document.body.appendChild(o); return o; }
   function closeOv(){ var o=$('sbkOv'); if(o) o.remove(); }
   function aktifTab(){ return window._rencoActiveKeuanganTab===TAB && $('keuanganContent'); }
-  function render(){ if(aktifTab()) $('keuanganContent').innerHTML=halaman(); }
+  function render(){ if(aktifTab()){ $('keuanganContent').innerHTML=halaman(); pasangNav(); } }
 
   /* ── halaman utama ── */
   function halaman(){
@@ -98519,41 +98570,222 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
     var a=rekMilik();
     ov('<h3>Semua simpanan Anda</h3><p>Ketuk untuk melihat detail.</p>'+(a.length?a.map(function(r){ var t=tujuanOf(r.tujuan), x=hitung(r.id); return '<div class="sbk-li" onclick="SBK.detail(\''+r.id+'\')"><div class="sbk-ic">'+t.i+'</div><div class="sbk-grow"><b>'+esc(r.nama)+'</b><br><span style="color:#7a8a80;font-size:12.5px">'+esc(r.id)+' · saldo '+rp(x.saldo)+'</span></div>'+chip(r.status==='aktif'?'aktif':'dibatalkan')+'</div>'; }).join(''):'<div class="sbk-empty">Belum ada simpanan.</div>')+'<div class="sbk-row" style="margin-top:12px"><button class="sbk-btn" onclick="SBK.tutup()">Tutup</button></div>');
   }
+  /* ══ REDESAIN v33: nav menu sendiri + ikon SVG beranimasi (Lottie) ══ */
+  /* Satu geometri per ikon → dipakai untuk SVG diam (cadangan/offline) dan data Lottie (garis tergambar). */
+  var IK = {
+    home:['M3 11L12 3L21 11','M5 10L5 21L10 21L10 15L14 15L14 21L19 21L19 10'],
+    riwayat:['O12 12 9','M12 7L12 12L16 14'],
+    tambah:['M12 5L12 19','M5 12L19 12'],
+    info:['O12 12 9','M12 11L12 17','M12 7L12 7.4'],
+    ringkas:['M4 4L10 4L10 10L4 10Z','M14 4L20 4L20 10L14 10Z','M4 14L10 14L10 20L4 20Z','M14 14L20 14L20 20L14 20Z'],
+    orang:['O9 8 3.5','M3 20C3 12.5 15 12.5 15 20','M16 5C20 5.5 20 11 16 11.5','M18 14C20.5 15 21 17 21 20'],
+    dana:['O9 9 6','M13 14C15 22 23 19 20.5 13C19.5 11 17 10 15.5 10.5'],
+    laporan:['M4 4L4 20L20 20','M8 16L8 12','M12 16L12 8','M16 16L16 10'],
+    lain:['O5 12 1.6','O12 12 1.6','O19 12 1.6'],
+    mata:['M2 12C7 4 17 4 22 12C17 20 7 20 2 12Z','O12 12 3'],
+    tutupmata:['M2 12C7 4 17 4 22 12C17 20 7 20 2 12Z','M4 20L20 4'],
+    setor:['M12 4L12 15','M7 10L12 15L17 10','M5 20L19 20'],
+    tarik:['M12 15L12 4','M7 9L12 4L17 9','M5 20L19 20'],
+    detail:['M9 5L16 12L9 19'],
+    aqiqah:['O12 13 8','M12 5C12 2 16 2 15 4.5','M9 12L9 12.4','M15 12L15 12.4','M9.5 16C11 17.5 13 17.5 14.5 16'],
+    qurban:['M8 8C10 7 14 7 16 8C16 13 15 19 12 21C9 19 8 13 8 8Z','M9 7.5C9 3 5 2 3 5','M15 7.5C15 3 19 2 21 5','M8 10C5 9.5 3 11 2.5 13C5 14 7 13 8.5 12','M16 10C19 9.5 21 11 21.5 13C19 14 17 13 15.5 12','M10 12L10 12.4','M14 12L14 12.4','M11 17.5L13 17.5'],
+    pendidikan:['M2 9L12 4L22 9L12 14Z','M6 11L6 17C9 20 15 20 18 17L18 11','M22 9L22 15'],
+    rumah:['M3 11L12 3L21 11','M5 10L5 21L19 21L19 10','M10 21L10 14L14 14L14 21'],
+    keluarga:['O8 7 3','O17 9 2.5','M3 20C3 12 13 12 13 20','M14 15C17 12 21 15 21 20'],
+    lainnya:['M12 3L14.8 9L21 9.8L16.5 14L17.7 20.5L12 17.3L6.3 20.5L7.5 14L3 9.8L9.2 9Z'],
+    titip:['M12 3L20 6L20 12C20 17 16 20 12 21C8 20 4 17 4 12L4 6Z','M8 12L11 15L16 9'],
+    bebas:['M5 11L19 11L19 21L5 21Z','M8 11L8 7C8 2 16 2 16 7'],
+    tunas:['M12 21L12 11','M12 13C5 14 3 9 4 5C9 4 12 7 12 13Z','M12 11C12 6 15 3 20 4C20 9 17 12 12 11Z'],
+    katalog:['M4 5L12 7L20 5L20 19L12 21L4 19Z','M12 7L12 21'],
+    audit:['O10 10 6','M15 15L21 21'],
+    arsip:['M3 4L21 4L21 9L3 9Z','M5 9L5 20L19 20L19 9','M10 13L14 13'],
+    atur:['M4 7L20 7','M4 17L20 17','O9 7 2.5','O15 17 2.5']
+  };
+  function ikSvg(k){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      +(IK[k]||IK.lainnya).map(function(d){ if(d.charAt(0)!=='O') return '<path d="'+d+'"/>'; var a=d.slice(1).split(' '); return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+a[2]+'"/>'; }).join('')+'</svg>';
+  }
+  function ik(k,cls){ return '<span class="sbn-ik'+(cls?' '+cls:'')+'" data-ik="'+k+'">'+ikSvg(k)+'</span>'; }
+  function ikShape(d){
+    if(d.charAt(0)==='O'){ var a=d.slice(1).split(' ').map(Number); return {ty:'el',d:1,s:{a:0,k:[a[2]*2,a[2]*2]},p:{a:0,k:[a[0],a[1]]}}; }
+    var v=[], i=[], o=[], c=false;
+    (d.match(/[MLCZ][^MLCZ]*/g)||[]).forEach(function(s){
+      var t=s.charAt(0), n=s.slice(1).trim().split(/[ ,]+/).map(Number);
+      if(t==='Z'){ c=true; var L=v.length-1; if(L>0&&v[L][0]===v[0][0]&&v[L][1]===v[0][1]){ i[0]=i[L]; v.pop(); i.pop(); o.pop(); } return; }
+      if(t==='C'){ var p=v[v.length-1]; o[o.length-1]=[n[0]-p[0],n[1]-p[1]]; v.push([n[4],n[5]]); i.push([n[2]-n[4],n[3]-n[5]]); o.push([0,0]); }
+      else { v.push([n[0],n[1]]); i.push([0,0]); o.push([0,0]); }
+    });
+    return {ty:'sh',ks:{a:0,k:{i:i,o:o,v:v,c:c}}};
+  }
+  function ikData(k){
+    var op=48, e={x:[.3],y:[1]}, eo={x:[.7],y:[0]};
+    var shapes=(IK[k]||IK.lainnya).map(function(d,n){
+      var t0=n*5, trim={a:1,k:[{t:t0,s:[0],e:[100],i:e,o:eo},{t:t0+26,s:[100]}]};
+      return {ty:'gr',it:[ikShape(d),
+        {ty:'st',c:{a:0,k:[.5,.5,.5,1]},o:{a:0,k:100},w:{a:0,k:1.8},lc:2,lj:2},
+        {ty:'tm',s:{a:0,k:0},e:trim,o:{a:0,k:0},m:1},
+        {ty:'tr',p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},r:{a:0,k:0},o:{a:0,k:100}}]};
+    });
+    return {v:'5.7.0',fr:60,ip:0,op:op,w:24,h:24,ddd:0,assets:[],layers:[{ddd:0,ind:1,ty:4,sr:1,ao:0,
+      ks:{o:{a:0,k:100},r:{a:0,k:0},p:{a:0,k:[0,0,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},shapes:shapes,ip:0,op:op,st:0,bm:0}]};
+  }
+  window._sbkIkonData=ikData;
+  var LCDN='https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js';
+  function lottieSiap(cb){
+    if(window.lottie) return cb();
+    var s=document.querySelector('script[src*="lottie_light"]');
+    if(!s){ s=document.createElement('script'); s.src=LCDN; s.async=true; s.onerror=function(){ s.remove(); }; document.head.appendChild(s); }
+    s.addEventListener('load',function(){ if(window.lottie) cb(); });
+  }
+  function diam(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+  /* ikon berkelas "hidup" diputar sekali saat tampil; ikon lain diputar saat diketuk */
+  function putar(el){
+    if(!el||diam()) return;
+    lottieSiap(function(){
+      if(!el.isConnected) return;
+      if(!el._a){
+        var box=document.createElement('span');
+        try{ el._a=window.lottie.loadAnimation({container:box,renderer:'svg',loop:false,autoplay:false,animationData:ikData(el.getAttribute('data-ik'))}); }catch(e){ return; }
+        el.innerHTML=''; el.appendChild(box);
+      }
+      el._a.goToAndPlay(0,true);
+    });
+  }
+  function hidupkan(root){ if(root) Array.prototype.forEach.call(root.querySelectorAll('.sbn-ik.hidup'),putar); }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#sbnNav button,.sbn-tap'); if(!b) return;
+    var k=b.getAttribute('data-k'), el=b.querySelector('.sbn-ik');
+    setTimeout(function(){ if(k) el=document.querySelector('#sbnNav button[data-k="'+k+'"] .sbn-ik')||el; putar(el); },30);
+  });
+
+  function cssN(){
+    if($('sbnStyle')) return;
+    var s=document.createElement('style'); s.id='sbnStyle';
+    s.textContent=
+    '.sbx .sbk-row>*{min-width:0}.sbx input[type=date]{min-width:0}.sbk-opt .e .sbn-ik{width:28px;height:28px}.sbk-ic{color:#14532d}'
+    +'.sbn-ik{display:inline-flex;width:22px;height:22px;flex:none;pointer-events:none}.sbn-ik>span,.sbn-ik svg{display:block;width:100%!important;height:100%!important}'
+    +'.sbn-ik>span svg path[stroke]{stroke:currentColor!important}'
+    +'#sbnNav{flex:none;display:flex;justify-content:space-around;align-items:flex-end;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid rgba(184,150,60,.35);box-shadow:0 -8px 20px -14px rgba(11,58,36,.4);position:relative;z-index:2}'
+    +'#sbnNav button{flex:1 1 0;min-width:0;border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:#7a8a80;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    +'#sbnNav button.on{color:#14532d}#sbnNav button i{font-style:normal;display:flex;align-items:center;justify-content:center;width:48px;height:28px;border-radius:99px;position:relative}#sbnNav button.on i{background:#e1f4e8}'
+    +'#sbnNav button.sbn-fab i{width:48px;height:48px;margin-top:-24px;color:#f4d67a;background:linear-gradient(135deg,#0b1f14,#1a472a);border:3px solid #fff;box-shadow:0 8px 16px -6px rgba(11,31,20,.6)}#sbnNav button.sbn-fab:disabled{opacity:.45}'
+    +'#sbnNav em{position:absolute;top:-2px;right:6px;min-width:16px;height:16px;border-radius:99px;background:#d63343;color:#fff;font:700 10px/16px inherit;font-style:normal;padding:0 4px}'
+    +'.sbn-hero{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#0b1f14,#1a472a 60%,#2d6a4f);border:1px solid rgba(244,214,122,.4);position:relative}'
+    +'.sbn-hero small{font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f4d67a}.sbn-hero .v{font-size:32px;font-weight:800;margin:4px 0 2px;line-height:1.15}.sbn-hero p{margin:0;font-size:12px;opacity:.8}'
+    +'.sbn-eye{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(244,214,122,.14);color:#f4d67a;display:flex;align-items:center;justify-content:center;cursor:pointer}'
+    +'.sbn-g{background:#fff;border:1px solid rgba(184,150,60,.22);border-radius:18px;margin-top:10px;overflow:hidden}'
+    +'.sbn-gh{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer}.sbn-em{flex:none;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#14532d}'
+    +'.sbn-gn{flex:1;min-width:0}.sbn-gn b{display:block;font-size:14px;color:#14281c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbn-gn .p{height:5px;border-radius:9px;background:#e6eee9;overflow:hidden;margin-top:6px}.sbn-gn .p i{display:block;height:100%;background:linear-gradient(90deg,#1a472a,#f4d67a)}.sbn-gn s{display:block;text-decoration:none;font-size:11px;color:#9a6b00}'
+    +'.sbn-sa{font-size:14px;font-weight:800;color:#14532d;white-space:nowrap}'
+    +'.sbn-ac{display:none;gap:8px;padding:0 12px 12px}.sbn-g.open .sbn-ac{display:flex}'
+    +'.sbn-ac button{border:0;border-radius:12px;height:42px;font:inherit;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;flex:1;background:#e8f3ec;color:#14532d}.sbn-ac button.a{background:#14532d;color:#f4d67a}.sbn-ac button.d{flex:0 0 46px}'
+    +'.sbn-kosong{text-align:center;padding:34px 14px;color:#5f7568;font-size:13px}.sbn-kosong .sbn-ik{width:64px;height:64px;color:#1d7a45;display:flex;margin:0 auto 8px}'
+    +'.sbn-i{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid rgba(184,150,60,.22);border-radius:16px;padding:12px;margin-bottom:8px;color:#14532d}.sbn-i .sbn-ik{width:28px;height:28px}.sbn-i b{display:block;font-size:13.5px}.sbn-i span.t{display:block;font-size:12px;color:#5f7568}'
+    +'.sbn-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.sbn-menu button{border:1px solid rgba(184,150,60,.3);border-radius:18px;background:#fff;color:#14532d;font:inherit;font-size:13px;font-weight:700;padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}.sbn-menu .sbn-ik{width:30px;height:30px}'
+    +'.sbn-q{display:flex;gap:8px;margin-top:10px}.sbn-q button{flex:1;border:0;border-radius:12px;padding:10px;font:inherit;font-size:12.5px;font-weight:700;background:#fff3d6;color:#8a5a00;cursor:pointer}'
+    +'details.sbn-d{margin-top:10px}details.sbn-d>summary{cursor:pointer;font-size:13px;font-weight:700;color:#14532d;background:#fff;border:1px solid rgba(184,150,60,.22);border-radius:14px;padding:12px}'
+    +'html.renco-dark #sbnNav{background:#101d15}html.renco-dark #sbnNav button.on{color:#bfe8cf}html.renco-dark #sbnNav button.on i{background:rgba(79,191,127,.2)}html.renco-dark #sbnNav button.sbn-fab i{border-color:#101d15;color:#f4d67a;background:#1d7a45}'
+    +'html.renco-dark .sbn-g,html.renco-dark .sbn-i,html.renco-dark .sbn-menu button,html.renco-dark details.sbn-d>summary{background:rgba(255,255,255,.07);color:#e6efe9}html.renco-dark .sbn-gn b,html.renco-dark .sbn-sa{color:#e6efe9}html.renco-dark .sbn-em{color:#0b3a22}';
+    document.head.appendChild(s);
+  }
+
+  /* ── nav menu milik Simpanan Berkah (menempel di bawah panel) ── */
+  function navEl(){
+    var n=$('sbnNav'); if(n) return n;
+    var c=$('keuanganContent'); if(!c) return null;
+    n=document.createElement('nav'); n.id='sbnNav'; c.parentNode.appendChild(n);
+    /* sembunyikan otomatis saat panel ditutup / pindah ke menu lain */
+    new MutationObserver(function(){ var ada=!!c.querySelector('#sbxTop'), d=ada?'':'none'; if(n.style.display!==d) n.style.display=d; }).observe(c,{childList:true});
+    return n;
+  }
+  function navSusun(){
+    if(isAdm()){
+      var q=0; rekView().forEach(function(r){ var h=hitung(r.id); q+=h.setorMenunggu+h.tarikMenunggu; });
+      var t=S.admTab, a=(t==='verif'||t==='tarik')?'ringkas':(/^(ringkas|rek|pem|laporan)$/.test(t)?t:'lainnya');
+      return [['ringkas','ringkas','Ringkas',q],['rek','orang','Rekening'],['pem','dana','Dana'],['laporan','laporan','Laporan'],['lainnya','lain','Lainnya']]
+        .map(function(m){ return {k:m[0],ik:m[1],n:m[2],on:a===m[0],badge:m[3],fn:"SBK.admTab('"+m[0]+"')"}; });
+    }
+    if(isNas()){
+      var v=S.nav||'beranda';
+      return [{k:'beranda',ik:'home',n:'Beranda',on:v==='beranda',fn:"SBK.nav('beranda')"},
+              {k:'buka',ik:'tambah',n:'Buka',fab:1,off:!pengaturan().bukaPendaftaran,fn:'SBK.buka()'},
+              {k:'riwayat',ik:'riwayat',n:'Riwayat',on:v==='riwayat',fn:"SBK.nav('riwayat')"}];
+    }
+    return [];
+  }
+  function pasangNav(){
+    var n=navEl(); if(!n) return;
+    var L=navSusun(); n.style.display=L.length?'':'none';
+    var h=L.map(function(m){ return '<button type="button" data-k="'+m.k+'" class="'+(m.on?'on':'')+(m.fab?' sbn-fab':'')+'"'+(m.off?' disabled':'')+' onclick="'+m.fn+'"'+(m.on?' aria-current="page"':'')+'><i>'+ik(m.ik,m.on?'hidup':'')+(m.badge?'<em>'+m.badge+'</em>':'')+'</i>'+m.n+'</button>'; }).join('');
+    if(n._h!==h){ n._h=h; n.innerHTML=h; hidupkan(n); }
+    hidupkan($('keuanganContent'));
+    slideInfo(n, isNas() && (S.nav||'beranda')==='beranda');
+  }
+  /* Slide info ringkas (pengganti menu Info) — menempel tepat di atas nav menu, hanya di Beranda */
+  var _slT=null;
+  function slideInfo(n,tampil){
+    var a=$('sbnAds');
+    if(!tampil){ if(a) a.style.display='none'; if(_slT){ clearInterval(_slT); _slT=null; } return; }
+    if(!$('sbnAdsCss')){ var st=document.createElement('style'); st.id='sbnAdsCss'; st.textContent=
+      '#sbnAds{flex:none;position:relative;z-index:2;background:linear-gradient(135deg,#0f3f24,#1d7a45);border-top:1px solid rgba(244,214,122,.45)}'
+      +'#sbnAds .sa-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}#sbnAds .sa-t::-webkit-scrollbar{display:none}'
+      +'#sbnAds .sa-s{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;gap:9px;padding:8px 14px 26px;color:#fff;min-width:0}'
+      +'#sbnAds .sa-s i{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(244,214,122,.18);display:flex;align-items:center;justify-content:center}#sbnAds .sa-s i svg{width:16px;height:16px}'
+      +'#sbnAds .sa-s div{min-width:0;line-height:1.25}#sbnAds .sa-s b{display:block;font-size:12px;color:#fff3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sbnAds .sa-s span{display:block;font-size:10.5px;color:#cfe3d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+      +'#sbnAds .sa-d{position:absolute;left:0;right:14px;bottom:9px;display:flex;justify-content:flex-end;gap:4px;pointer-events:none}#sbnAds .sa-d u{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .25s}#sbnAds .sa-d u.on{width:12px;border-radius:99px;background:#f4d67a}';
+      document.head.appendChild(st); }
+    if(!a){ a=document.createElement('div'); a.id='sbnAds'; n.parentNode.insertBefore(a,n); }
+    if(!a._i){
+      var L=[['titip','Titipan milik Anda',pemAktif()?'Dijamin kembali penuh. Maks. '+persenPem()+'% boleh dipakai koperasi bila akad Anda setujui.':'Disimpan utuh, belum dimanfaatkan koperasi.'],
+             ['bebas','Bebas setor & tarik','Lewat Simpanan Sukarela, tanpa denda.'],
+             ['info','Bukan penambah pinjaman','Tidak menaikkan batas pinjaman. Tanpa imbal hasil tetap.']];
+      a.innerHTML='<div class="sa-t">'+L.map(function(x){ return '<div class="sa-s"><i>'+ik(x[0],'hidup')+'</i><div><b>'+x[1].replace(/&/g,'&amp;')+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+'</div><div class="sa-d">'+L.map(function(_,i){ return '<u'+(i?'':' class="on"')+'></u>'; }).join('')+'</div>';
+      var t=a.firstChild, d=a.lastChild.children;
+      t.addEventListener('scroll',function(){ var k=Math.round(t.scrollLeft/(t.clientWidth||1)); for(var j=0;j<d.length;j++) d[j].classList.toggle('on',j===k); },{passive:true});
+      a._i=1;
+    }
+    a.style.display='';
+    if(!_slT) _slT=setInterval(function(){ var e=$('sbnAds'); if(!e||e.style.display==='none'||document.hidden||!e.offsetParent) return; var t=e.firstChild, c=t.children.length; t.scrollTo({left:((Math.round(t.scrollLeft/(t.clientWidth||1))+1)%c)*t.clientWidth,behavior:'smooth'}); },4500);
+  }
+
+  function kartuTujuan(r){
+    var h=hitung(r.id), p=persen(r,h), open=S.open&&S.open[r.id], th=TEMA[r.tujuan]||TEMA.lainnya;
+    var st=r.pembatalanDiajukan?'Menunggu pembatalan':(h.tertahan?'Tarik '+rp(h.tertahan)+' diproses':(h.setorMenunggu?'Setoran diproses':''));
+    return '<div class="sbn-g'+(open?' open':'')+'" id="sbzg_'+r.id+'"><div class="sbn-gh sbn-tap" onclick="SBK.tgl(\''+r.id+'\')"><div class="sbn-em" style="background:linear-gradient(160deg,'+th[0]+','+th[1]+')">'+ik(IK[r.tujuan]?r.tujuan:'lainnya')+'</div>'
+      +'<div class="sbn-gn"><b>'+esc(r.nama)+'</b>'+(r.targetDana?'<div class="p" title="'+p+'% dari target"><i style="width:'+p+'%"></i></div>':'')+(st?'<s>'+st+'</s>':'')+'</div><div class="sbn-sa">'+(S.hide?'Rp ••••':rp(h.saldo))+'</div></div>'
+      +'<div class="sbn-ac"><button class="a sbn-tap" onclick="SBK.setor(\''+r.id+'\')">'+ik('setor')+'Setor</button><button class="sbn-tap" onclick="SBK.tarik(\''+r.id+'\')">'+ik('tarik')+'Tarik</button><button class="d sbn-tap" aria-label="Detail simpanan" onclick="SBK.detail(\''+r.id+'\')">'+ik('detail')+'</button></div></div>';
+  }
   function halamanAnggota(){
-    cssZ();
-    var reks=rekMilik(), batal=reks.filter(function(r){ return r.status!=='aktif'; }), R=_ringkasMilik(), aktif=R.aktif, P=pengaturan();
-    var menungguS=0; arr('simpananBerkahTrx').forEach(function(t){ if(t.kkId===kk()&&t.jenis==='setoran'&&t.status==='menunggu') menungguS+=(+t.nominal||0); });
-    var _m=function(v){ return S.hide?'Rp ••••••':v; };
+    cssZ(); cssN();
+    if(S.nav==='info') S.nav='beranda';
+    var v=S.nav||'beranda', R=_ringkasMilik(), aktif=R.aktif, reks=rekMilik();
     var h='<div class="sbk sbx" id="sbxTop">';
-    h+='<div class="sbz-hero"><button class="sbz-eye" onclick="SBK.sembunyi()" aria-label="Tampilkan atau sembunyikan saldo">'+(S.hide?'🙈':'👁')+'</button>'
-      +'<div class="sbz-t"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="#f4d67a"/><path d="m8 12 3 3 5-6" stroke="#0b1f14" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Dana Berkah Anda</div><div class="sbz-pr">Produk Simpanan Sukarela</div>'
-      +'<div class="sbz-big">'+_m(rp(R.tot))+'</div>'
-      +'<div class="sbz-slg">Menabung dengan Tenang, Bertumbuh Penuh Berkah.<span>Simpan kapan saja, tarik kapan saja sesuai kebutuhan.</span></div>'
-      +'<div class="sbz-st"><div><small>Bisa ditarik sekarang</small><b>'+_m(rp(R.tersedia))+'</b></div><div><small>Saldo Sukarela (sumber setoran)</small><b>'+_m(rp(Math.max(0,saldoSukarelaKini(kk()))))+'</b></div></div>'
-      +(menungguS||R.tahan?'<div class="sbz-note">'+(menungguS?'Setoran lama '+rp(menungguS)+' masih menunggu verifikasi pengurus. ':'')+(R.tahan?'Penarikan '+rp(R.tahan)+' sedang diproses.':'')+'</div>':'')
-      +'</div>';
-    h+='<div class="sbz-row2"><button class="sbz-info" onclick="SBK.info()"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.1 1 1.8V17h5v-1.3c0-.7.4-1.3 1-1.8A6 6 0 0 0 12 3Z" fill="#f6c63c"/><path d="M10 19h4M10.5 21h3" stroke="#a9781a" stroke-width="1.6" stroke-linecap="round"/></svg><div><b>Apa itu Dana Berkah?</b><span>Cukup 3 hal ini</span></div><em>›</em></button>'
-      +'<button class="sbz-buka" onclick="SBK.buka()"'+(P.bukaPendaftaran?'':' disabled')+'><span style="font-size:18px;line-height:1">+</span> Buka Simpanan</button></div>';
-    h+=bannerAkad();
-    if(!P.bukaPendaftaran) h+='<div class="sbk-note">Pembukaan rekening baru sedang ditutup sementara oleh pengurus.</div>';
-    var lg=legacyAnggota();
-    if(lg.length){
-      var lgAktif=lg.filter(function(t){ return t.status==='aktif'; }).reduce(function(s,t){ return s+(t.jumlah||0); },0);
-      h+='<div class="sbk-note"><b>Info perubahan produk.</b> Berjangka Syariah kini digantikan Simpanan Berkah. Rekening Berjangka Anda ('+lg.length+' rekening'+(lgAktif?', aktif '+rp(lgAktif):'')+') <b>tetap tersimpan dan tidak diubah</b>. Tidak ada perpindahan dana atau perubahan akad tanpa persetujuan Anda. '
-        +'<a href="javascript:void(0)" onclick="SBK.arsip()" style="color:#14532d;font-weight:700">Lihat rekening Berjangka</a></div>';
+    if(v==='beranda'){
+      var menungguS=0; arr('simpananBerkahTrx').forEach(function(t){ if(t.kkId===kk()&&t.jenis==='setoran'&&t.status==='menunggu') menungguS+=(+t.nominal||0); });
+      h+='<div class="sbn-hero"><button class="sbn-eye sbn-tap" onclick="SBK.sembunyi()" aria-label="Tampilkan atau sembunyikan saldo">'+ik(S.hide?'tutupmata':'mata')+'</button><small>Dana Berkah</small><div class="v">'+(S.hide?'Rp ••••••':rp(R.tot))+'</div><p>Sukarela tersedia: '+(S.hide?'Rp ••••':rp(Math.max(0,saldoSukarelaKini(kk()))))+'</p></div>';
+      if(menungguS) h+='<div class="sbk-note">Setoran '+rp(menungguS)+' menunggu verifikasi.</div>';
+      h+=bannerAkad();
+      if(!pengaturan().bukaPendaftaran) h+='<div class="sbk-note">Pembukaan rekening baru sedang ditutup.</div>';
+      h+=aktif.length?aktif.map(kartuTujuan).join(''):'<div class="sbn-kosong">'+ik('tunas','hidup')+'Belum ada tujuan.<br>Ketuk <b>Buka</b> untuk mulai.</div>';
+      h+='<details class="sbn-d"><summary>Ketentuan lengkap</summary>'+footer()+'</details>';
+      var lg0=legacyAnggota();
+      if(lg0.length) h+='<details class="sbn-d"><summary>Berjangka lama ('+lg0.length+')</summary><div class="sbk-note">Tetap tersimpan dan tidak diubah. Tidak ada perpindahan dana tanpa persetujuan Anda. <a href="javascript:void(0)" onclick="SBK.arsip()" style="color:#14532d;font-weight:700">Lihat</a></div></details>';
+    } else if(v==='riwayat'){
+      var mine=arr('simpananBerkahTrx').filter(function(t){ return t.kkId===kk(); }).sort(function(a,b){ return String(b.tanggalInput||b.tanggal).localeCompare(String(a.tanggalInput||a.tanggal)); });
+      var li=mine.filter(function(t){ return S.histTab==='semua'||t.jenis===S.histTab; }).slice(0,30);
+      h+='<div class="sbx-tab">'+[['semua','Semua'],['setoran','Masuk'],['penarikan','Keluar']].map(function(x){ return '<button class="'+(S.histTab===x[0]?'on':'')+'" onclick="SBK.hist(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
+      h+='<div class="sbx-tl" style="margin-top:8px">'+(li.length?li.map(function(t){ return barisTrx(t,true); }).join(''):'<div class="sbk-empty">Belum ada riwayat.</div>')+'</div>';
+      var batal=reks.filter(function(r){ return r.status!=='aktif'; });
+      if(batal.length) h+='<details class="sbn-d"><summary>Simpanan dibatalkan ('+batal.length+')</summary><div class="sbx-tl">'+batal.map(function(r){ return '<div class="sbk-li" onclick="SBK.detail(\''+r.id+'\')"><div class="sbk-grow"><b>'+esc(r.nama)+'</b><br><span style="color:#7a8a80">'+tglD(r.dibatalkanAt)+'</span></div>'+chip('dibatalkan')+'</div>'; }).join('')+'</div></details>';
+    } else {
+      var brs=function(k,j,t){ return '<div class="sbn-i sbn-tap">'+ik(k,'hidup')+'<div><b>'+j+'</b><span class="t">'+t+'</span></div></div>'; };
+      h+=brs('titip','Titipan milik Anda',pemAktif()?'Dijamin kembali penuh. Maks. '+persenPem()+'% boleh dipakai koperasi, jika akadnya Anda setujui.':'Disimpan utuh, belum dimanfaatkan koperasi.')
+        +brs('bebas','Bebas setor &amp; tarik','Lewat Simpanan Sukarela, tanpa denda.')
+        +brs('info','Bukan penambah pinjaman','Tidak menaikkan batas pinjaman. Tanpa imbal hasil tetap.');
+      h+='<details class="sbn-d"><summary>Ketentuan lengkap</summary>'+footer()+'</details>';
+      var lg=legacyAnggota();
+      if(lg.length) h+='<details class="sbn-d"><summary>Berjangka lama ('+lg.length+')</summary><div class="sbk-note">Tetap tersimpan dan tidak diubah. Tidak ada perpindahan dana tanpa persetujuan Anda. <a href="javascript:void(0)" onclick="SBK.arsip()" style="color:#14532d;font-weight:700">Lihat</a></div></details>';
     }
-    h+='<div class="sbz-sec" id="sbxRek"><h3>Tujuan simpanan Anda</h3><a onclick="SBK.semua()">Lihat Semua ›</a></div>';
-    if(!aktif.length) h+='<div class="sbz-em0"><b>🌱</b>Belum ada Simpanan Berkah.<br>Mulai dari tujuan seperti Aqiqah, Qurban, Pendidikan, atau lainnya.</div>';
-    aktif.forEach(function(r,i){ h+=kartuRekX(r,i); });
-    var mine=arr('simpananBerkahTrx').filter(function(t){ return t.kkId===kk(); }).sort(function(a,b){ return String(b.tanggalInput||b.tanggal).localeCompare(String(a.tanggalInput||a.tanggal)); });
-    h+='<div class="sbz-sec" id="sbxHist"><h3>Riwayat transaksi</h3></div><div class="sbx-tab"><button class="'+(S.histTab==='semua'?'on':'')+'" onclick="SBK.hist(\'semua\')">Semua</button><button class="'+(S.histTab==='setoran'?'on':'')+'" onclick="SBK.hist(\'setoran\')">Setoran</button><button class="'+(S.histTab==='penarikan'?'on':'')+'" onclick="SBK.hist(\'penarikan\')">Penarikan</button></div>';
-    var li=mine.filter(function(t){ return S.histTab==='semua'||t.jenis===(S.histTab==='setoran'?'setoran':'penarikan'); }).slice(0,12);
-    h+='<div class="sbx-tl" style="margin-top:8px">'+(li.length?li.map(function(t){ return barisTrx(t,true); }).join(''):'<div class="sbk-empty">Belum ada riwayat'+(S.histTab==='semua'?'':' '+S.histTab)+'.</div>')+'</div>';
-    if(batal.length){
-      h+='<div class="sbz-sec"><h3>Simpanan dibatalkan</h3></div><div class="sbx-tl">'+batal.map(function(r){ var t=tujuanOf(r.tujuan);
-        return '<div class="sbk-li" onclick="SBK.detail(\''+r.id+'\')"><div class="sbk-ic">'+t.i+'</div><div class="sbk-grow"><b>'+esc(r.nama)+'</b><br><span style="color:#7a8a80">'+esc(r.id)+' · dibatalkan '+tglD(r.dibatalkanAt)+'</span></div>'+chip('dibatalkan')+'</div>'; }).join('')+'</div>';
-    }
-    h+='<span id="sbxInfo"></span>'+footer();
     return h+'</div>';
   }
   function penjelasAnggota(){
@@ -98598,7 +98830,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
   }
   function barisTrx(t,tampilRek){
     var r=rekOf(t.rekId), plus=t.jenis==='setoran';
-    return '<div class="sbk-li" onclick="SBK.bukti(\''+t.id+'\')"><div class="sbk-ic" style="font-size:19px">'+(plus?'⬇️':'⬆️')+'</div><div class="sbk-grow"><b>'+(t.sumber==='sukarela'?(plus?'Dari Sukarela':'Ke Sukarela'):(plus?'Setoran':'Penarikan'))+(t.penarikanPenuh?' seluruh saldo':'')+'</b>'+(tampilRek&&r?' · '+esc(r.nama):'')+'<br><span style="color:#7a8a80;font-size:12.5px">'+esc(t.no)+' · '+tglD(t.tanggal)+'</span></div><div style="text-align:right"><b style="color:'+(plus?'#1f6b45':'#b02a37')+'">'+(plus?'+':'−')+rp(t.nominal).replace('Rp ','')+'</b><br>'+chip(t.status)+'</div></div>';
+    return '<div class="sbk-li" onclick="SBK.bukti(\''+t.id+'\')"><div class="sbk-ic" style="font-size:19px">'+ik(plus?'setor':'tarik')+'</div><div class="sbk-grow"><b>'+(t.sumber==='sukarela'?(plus?'Dari Sukarela':'Ke Sukarela'):(plus?'Setoran':'Penarikan'))+(t.penarikanPenuh?' seluruh saldo':'')+'</b>'+(tampilRek&&r?' · '+esc(r.nama):'')+'<br><span style="color:#7a8a80;font-size:12.5px">'+esc(t.no)+' · '+tglD(t.tanggal)+'</span></div><div style="text-align:right"><b style="color:'+(plus?'#1f6b45':'#b02a37')+'">'+(plus?'+':'−')+rp(t.nominal).replace('Rp ','')+'</b><br>'+chip(t.status)+'</div></div>';
   }
 
   /* ── wizard pembukaan (7 tahap) ── */
@@ -98613,7 +98845,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
       nav=navH(false,'Pilih Simpanan Berkah','SBK.wz(1)');
     } else if(W.step===2){
       b='<h3>Pilih tujuan simpanan</h3><p>Apa yang ingin Anda siapkan?</p>'+(W.promo?'<div class="sbk-info" style="margin:0 0 8px">🐐 Program Kambing Jantan Renco untuk Aqiqah &amp; Qurban — pilih tujuan di bawah, lalu pilih kambing dari katalog.</div>':'')
-        +'<div class="sbk-grid">'+TUJUAN.map(function(t){ return '<button class="sbk-opt'+(W.tujuan===t.k?' on':'')+'" onclick="SBK.pilihTujuan(\''+t.k+'\')"><span class="e">'+t.i+'</span>'+t.n+'</button>'; }).join('')+'</div>';
+        +'<div class="sbk-grid">'+TUJUAN.map(function(t){ return '<button class="sbk-opt'+(W.tujuan===t.k?' on':'')+'" onclick="SBK.pilihTujuan(\''+t.k+'\')"><span class="e">'+ik(t.k)+'</span>'+t.n+'</button>'; }).join('')+'</div>';
       nav=navH(true,'Lanjut','SBK.wz(1)');
     } else if(W.step===3){
       var t=tujuanOf(W.tujuan);
@@ -98779,6 +99011,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
       +kv('Total setoran',rp(h.setor))+kv('Total penarikan',rp(h.tarik))+kv('Saldo','<b style="color:#14532d">'+rp(h.saldo)+'</b>')+(h.tertahan?kv('Tersedia ditarik',rp(h.tersedia)):'')+(r.targetDana?kv('Pencapaian',persen(r,h)+'%'):'')
       +(r.status!=='aktif'?kv('Dibatalkan',tgl(r.dibatalkanAt)):'')+kv('Akad Wadiah',akadSah(r)?'Disetujui '+tglD(r.akad.at)+' (v'+esc(r.akad.versi)+')':'<span style="color:#b07a00">Belum disetujui</span>')+'</div><button class="sbk-btn" style="width:100%;margin-top:10px" onclick="SBK.akadPdf(\''+r.id+'\')">⬇️ Unduh akad (PDF)</button>'
       +'<div class="sbk-h" style="margin-top:12px">Riwayat transaksi</div><div class="sbk-card" style="margin-top:6px">'+(ms.length?ms.map(function(x){ return barisTrx(x,false); }).join(''):'<div class="sbk-empty">Belum ada transaksi.</div>')+'</div>'
+      +(isNas()&&r.status==='aktif'?'<button class="sbk-btn red" style="width:100%;margin-top:12px" onclick="SBK.batal(\''+r.id+'\')">Batalkan simpanan</button>':'')
       +'<button class="sbk-btn" style="width:100%;padding:11px;margin-top:12px" onclick="SBK.tutup()">Tutup</button>');
   }
   function bukti(tid){
@@ -98810,28 +99043,28 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
   /* ══ ADMIN ══ */
   function semuaRek(){ return arr('simpananBerkah'); }
   function halamanAdmin(){
-    var P=pengaturan(), reks=rekView(), aktif=reks.filter(function(r){ return r.status==='aktif'; });
-    var totSaldo=0, pendS=0, pendT=0, pendB=0;
-    reks.forEach(function(r){ var h=hitung(r.id); if(r.status==='aktif') totSaldo+=h.saldo; pendS+=h.setorMenunggu; pendT+=h.tarikMenunggu; if(r.pembatalanDiajukan&&r.status==='aktif') pendB++; });
-    var tabs=[['ringkas','Ringkasan'],['verif','Antrean lama (setoran)'+(pendS?' ('+pendS+')':'')],['tarik','Antrean lama (tarik)'+(pendT?' ('+pendT+')':'')],['rek','Rekening'],['pem','Pemanfaatan'],['laporan','Laporan'],['katalog','Katalog'],['audit','Audit'],['arsip','Arsip Berjangka'],['atur','Pengaturan']];
-    var h='<div class="sbk sbx" id="sbxTop">'+barMenu()+'<div class="sbk-hero"><small>'+(nasAdm()?'Dana Berkah · '+esc(namaNas(nasAdm())):'Total saldo Simpanan Berkah seluruh anggota (produk Simpanan Sukarela)')+'</small><div class="big">'+rp(totSaldo)+'</div><div class="sbk-row"><div class="sbk-stat"><small>Rekening aktif</small><b>'+aktif.length+'</b></div><div class="sbk-stat"><small>Antrean lama setoran</small><b>'+pendS+'</b></div><div class="sbk-stat"><small>Antrean lama tarik</small><b>'+pendT+'</b></div></div></div>';
-    h+=barAnggota();
-    h+='<div class="sbk-tabs">'+tabs.map(function(t){ return '<button class="sbk-tab'+(S.admTab===t[0]?' on':'')+'" onclick="SBK.admTab(\''+t[0]+'\')">'+t[1]+'</button>'; }).join('')+'</div>';
-    var f={ringkas:admRingkas,verif:admVerif,tarik:admTarik,rek:admRek,pem:admPem,laporan:admLaporan,katalog:admKatalog,audit:admAudit,arsip:admArsip,atur:admAtur}[S.admTab]||admRingkas;
-    h+=f(pendB);
-    return h+'</div>';
+    cssZ(); cssN();
+    var reks=rekView(), aktif=reks.filter(function(r){ return r.status==='aktif'; });
+    var tot=0, pendS=0, pendT=0, pendB=0;
+    reks.forEach(function(r){ var h=hitung(r.id); if(r.status==='aktif') tot+=h.saldo; pendS+=h.setorMenunggu; pendT+=h.tarikMenunggu; if(r.pembatalanDiajukan&&r.status==='aktif') pendB++; });
+    var t=S.admTab, judul={verif:'Antrean setoran',tarik:'Antrean penarikan',katalog:'Katalog',audit:'Audit',arsip:'Arsip Berjangka',atur:'Pengaturan'}[t];
+    var h='<div class="sbk sbx" id="sbxTop">';
+    if(t==='ringkas'){
+      h+='<div class="sbn-hero"><small>Total Dana Berkah</small><div class="v">'+rp(tot)+'</div><p>'+aktif.length+' rekening aktif</p></div>';
+      if(pendS||pendT) h+='<div class="sbn-q">'+(pendS?'<button onclick="SBK.admTab(\'verif\')">Setoran menunggu: '+pendS+'</button>':'')+(pendT?'<button onclick="SBK.admTab(\'tarik\')">Penarikan menunggu: '+pendT+'</button>':'')+'</div>';
+    }
+    if(judul) h+='<div class="sbz-sec" style="margin-top:2px"><h3>'+judul+'</h3></div>';
+    if(t==='ringkas'||t==='rek'||t==='laporan') h+=barAnggota();
+    if(t==='lainnya') return h+'<div class="sbn-menu">'+[['katalog','katalog','Katalog'],['audit','audit','Audit'],['arsip','arsip','Arsip Berjangka'],['atur','atur','Pengaturan']].map(function(m){ return '<button class="sbn-tap" onclick="SBK.admTab(\''+m[0]+'\')">'+ik(m[1],'hidup')+m[2]+'</button>'; }).join('')+'</div></div>';
+    var f={ringkas:admRingkas,verif:admVerif,tarik:admTarik,rek:admRek,pem:admPem,laporan:admLaporan,katalog:admKatalog,audit:admAudit,arsip:admArsip,atur:admAtur}[t]||admRingkas;
+    return h+f(pendB)+'</div>';
   }
   function barAnggota(){
-    var n=nasAdm(), per=S.admPer||!!n, map={}, ids=[];
+    var n=nasAdm(), map={}, ids=[];
     semuaRek().forEach(function(r){ if(!map[r.kkId]){ map[r.kkId]=0; ids.push(r.kkId); } if(r.status==='aktif') map[r.kkId]+=hitung(r.id).saldo; });
     ids.sort(function(a,b){ return namaNas(a).localeCompare(namaNas(b)); });
-    var h='<div class="sbk-seg"><button class="'+(per?'':'on')+'" onclick="SBK.modeNas(0)">👥 Semua anggota</button><button class="'+(per?'on':'')+'" onclick="SBK.modeNas(1)">👤 Per anggota</button></div>';
-    if(per){
-      h+='<select class="sbk-in" style="margin-top:8px;font-size:17px;min-height:48px" onchange="SBK.pilihNas(this.value)"><option value="">Pilih anggota ('+ids.length+' punya Simpanan Berkah)</option>'
-        +ids.map(function(id){ return '<option value="'+esc(id)+'"'+(id===n?' selected':'')+'>'+esc(namaNas(id))+' · '+rp(map[id])+'</option>'; }).join('')+'</select>';
-      if(!n) h+='<div class="sbk-info">Pilih nama anggota untuk melihat rekening, antrean, dan mutasinya saja. Anda juga bisa mengetuk nama anggota di daftar mana pun.</div>';
-    }
-    return h;
+    return '<select class="sbk-in" aria-label="Pilih anggota" style="margin-top:10px" onchange="SBK.pilihNas(this.value)"><option value="">Semua anggota</option>'
+      +ids.map(function(id){ return '<option value="'+esc(id)+'"'+(id===n?' selected':'')+'>'+esc(namaNas(id))+' · '+rp(map[id])+'</option>'; }).join('')+'</select>';
   }
   function kartuAnggota(){
     var n=nasAdm(); if(!n) return '';
@@ -98852,11 +99085,12 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
     var sumS=0,sumT=0, ledgerS=0; arr('simpananBerkahTrx').forEach(function(t){ if(t.jenis==='setoran'&&t.status==='terverifikasi') sumS+=t.nominal; if(t.jenis==='penarikan'&&t.status==='selesai') sumT+=t.nominal; });
     semuaRek().forEach(function(r){ ledgerS+=hitung(r.id).saldo; });
     var ok=(sumS-sumT)===ledgerS;
-    return (nasAdm()?kartuAnggota():panduanBendahara())+'<div class="sbk-card"><b style="font-size:14.5px">Rekap berdasarkan tujuan'+(nasAdm()?' (anggota ini)':'')+'</b><table class="sbk-tbl" style="margin-top:6px"><tr><th>Tujuan</th><th class="r">Rek. aktif</th><th class="r">Saldo</th></tr>'+rows+'</table></div>'
-      +'<div class="sbk-card"><b style="font-size:14.5px">Rekonsiliasi saldo seluruh koperasi (harus sama)</b>'+kv('Total setoran terverifikasi',rp(sumS))+kv('Total penarikan selesai',rp(sumT))+kv('Saldo menurut buku mutasi (setoran − penarikan)',rp(sumS-sumT))+kv('Jumlah saldo semua rekening anggota',rp(ledgerS))
+    return (nasAdm()?kartuAnggota():'')+'<div class="sbk-card"><b style="font-size:14.5px">Rekap berdasarkan tujuan'+(nasAdm()?' (anggota ini)':'')+'</b><table class="sbk-tbl" style="margin-top:6px"><tr><th>Tujuan</th><th class="r">Rek. aktif</th><th class="r">Saldo</th></tr>'+rows+'</table></div>'
+      +'<details class="sbn-d"'+(ok?'':' open')+'><summary>'+(ok?'✅ Saldo seimbang':'⚠️ Saldo tidak seimbang')+'</summary><div class="sbk-card">'+kv('Total setoran terverifikasi',rp(sumS))+kv('Total penarikan selesai',rp(sumT))+kv('Saldo menurut buku mutasi (setoran − penarikan)',rp(sumS-sumT))+kv('Jumlah saldo semua rekening anggota',rp(ledgerS))
       +'<div class="'+(ok?'sbk-info':'sbk-note')+'">'+(ok?'✅ Seimbang — saldo seluruh rekening sama dengan buku mutasi.':'⚠️ Tidak seimbang! Periksa data mutasi sebelum memproses transaksi.')+'</div></div>'
+      +'</details>'+(nasAdm()?'':'<details class="sbn-d"><summary>Panduan admin</summary>'+panduanBendahara()+'</details>')
       +catatKartu()
-      +(pendB?'<div class="sbk-note">'+pendB+' rekening menunggu penarikan seluruh saldo untuk pembatalan (lihat tab Penarikan).</div>':'')
+      +(pendB?'<div class="sbk-note">'+pendB+' rekening menunggu penarikan seluruh saldo untuk pembatalan (lihat antrean penarikan).</div>':'')
       +'<div class="sbk-info">Admin tidak dapat mengubah saldo langsung. Saldo hanya berubah lewat perpindahan otomatis Sukarela ⇄ Berkah (atau antrean lama yang Anda proses) dan semuanya tercatat di audit.</div>';
   }
   function trxList(filter,aksiFn){
@@ -99057,7 +99291,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
     var P=pem(); if(P.akadStatus!=='disetujui') return '';
     var belum=rekMilik().filter(function(r){ return r.status==='aktif'&&!akadSah(r); });
     if(!belum.length) return '';
-    return '<div class="sbk-ad" style="flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(135deg,#fff9e6,#fbf3d2)"><div><b>📜 Akad Dana Berkah versi '+esc(P.akadVersi)+' menunggu persetujuan Anda</b><br><span style="color:#5c4a12">Baca ringkasannya, lalu setujui. Selama belum disetujui, dana Anda tidak dimanfaatkan koperasi.</span></div><button class="sbk-btn pri" onclick="SBK.akadLihat()">Baca &amp; setujui akad</button></div>';
+    return '<div class="sbk-ad" style="flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(135deg,#fff9e6,#fbf3d2)"><div><b>📜 Akad Dana Berkah versi '+esc(P.akadVersi)+' menunggu persetujuan Anda</b><br><span style="color:#5c4a12">Sebelum disetujui, dana Anda tidak dimanfaatkan.</span></div><button class="sbk-btn pri" onclick="SBK.akadLihat()">Baca &amp; setujui akad</button></div>';
   }
   function akadLihat(){
     if(!isNas()) return; var P=pem();
@@ -99246,7 +99480,8 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
     batal:batal, konfirmBatal:konfirmBatal, detail:detail, bukti:bukti, pdf:pdf, batalPengajuan:batalPengajuan,
     tutup:function(){ closeOv(); render(); },
     hist:function(h){ S.histTab=h; render(); },
-    admTab:function(t){ S.admTab=t; render(); },
+    admTab:function(t){ S.admTab=t; render(); var c=$('keuanganContent'); if(c) c.scrollTop=0; },
+    nav:function(v){ S.nav=v; render(); var c=$('keuanganContent'); if(c) c.scrollTop=0; },
     akadLihat:akadLihat, akadSetuju:akadSetuju, akadPdf:akadPdf, baPdf:baPdf, lapPemPdf:lapPemPdf, pemAtur:pemAtur, pemCatat:pemCatat,
     pilihNas:function(v){ S.admNas=v||''; S.admPer=true; render(); },
     modeNas:function(per){ S.admPer=!!per; if(!per) S.admNas=''; render(); },
@@ -99288,7 +99523,7 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
       window._rencoActiveKeuanganTab=TAB;
       document.querySelectorAll('#page-keuangan .tab-pill').forEach(function(p){ p.classList.remove('active'); });
       S.view='page';
-      var c=$('keuanganContent'); if(c) c.innerHTML=halaman();
+      S.nav='beranda'; var c=$('keuanganContent'); if(c){ c.innerHTML=halaman(); c.scrollTop=0; pasangNav(); }
       var tt=$('keuPanelTitle'); if(tt) tt.textContent='Simpanan Berkah';
       if(S.promo && isNas()){ var pr=S.promo; S.promo=null; setTimeout(function(){ window.SBK.buka(pr); },120); }
       return;
@@ -99303,6 +99538,209 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
     }
   }
   pasangMenu(); alihkanBukaBaru(); setTimeout(function(){ pasangMenu(); alihkanBukaBaru(); },1500);
+})();
+</script>
+<script id="renco-syarat-ketentuan">
+/* ══════════════════════════════════════════════════════════════════════════
+   Syarat & Ketentuan + Pernyataan Anggota — tampil SEKALI saat nasabah pertama membuka aplikasi.
+   Setelah disetujui: tersimpan di data nasabah (n.syaratKetentuan) dan di arsip dokumen
+   (DB.arsipDokumen, jenis 'syarat-ketentuan') beserta salinan isi naskah, waktu, dan versi.
+   Jika SK_VERSI dinaikkan, nasabah diminta menyetujui ulang (versi lama tetap tersimpan di arsip).
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  var SK_VERSI = '1.0';
+  var SK_JUDUL = 'Syarat dan Ketentuan Anggota Koperasi Renco';
+  var NASKAH = [
+    { h: 'Pernyataan Anggota', p: [
+      'Saya menyatakan bahwa data diri yang saya berikan kepada koperasi adalah benar, lengkap, dan dapat dipertanggungjawabkan.',
+      'Saya bergabung secara sukarela, memahami bahwa koperasi dikelola bersama berdasarkan asas kekeluargaan dan gotong royong, dan bersedia menaati AD/ART serta keputusan rapat yang berlaku.' ] },
+    { h: 'Pasal 1 · Keanggotaan dan data pribadi', p: [
+      'Anggota wajib memberikan data yang benar dan segera memperbarui data bila ada perubahan.',
+      'Data pribadi anggota hanya digunakan untuk keperluan pengelolaan koperasi, dijaga kerahasiaannya, dan tidak diberikan kepada pihak lain kecuali diwajibkan oleh hukum.' ] },
+    { h: 'Pasal 2 · Simpanan', p: [
+      'Simpanan Pokok, Simpanan Wajib, dan Simpanan Sukarela dikelola sesuai AD/ART dan keputusan rapat anggota.',
+      'Setoran dan penarikan tercatat dengan nomor transaksi dan baru berlaku setelah dicatat atau diverifikasi pengurus. Saldo dan riwayat dapat dilihat anggota di aplikasi.' ] },
+    { h: 'Pasal 3 · Pinjaman dan pembiayaan', p: [
+      'Pengajuan pinjaman atau pembiayaan diputuskan pengurus setelah penilaian kelayakan. Pengajuan belum tentu disetujui.',
+      'Anggota yang menerima pinjaman atau pembiayaan wajib membayar angsuran tepat waktu sesuai kesepakatan, dan memahami bahwa keterlambatan dapat dikenai ketentuan yang berlaku di koperasi.' ] },
+    { h: 'Pasal 4 · Simpanan Berkah', p: [
+      'Simpanan Berkah adalah titipan anggota untuk tujuan tertentu (misalnya Aqiqah atau Qurban) dan dapat disetor atau ditarik sesuai ketentuan produk.',
+      'Akad dan persetujuan khusus Simpanan Berkah diberikan terpisah pada saat anggota membuka simpanan tersebut. Tidak ada imbal hasil tetap yang dijanjikan.' ] },
+    { h: 'Pasal 5 · Keamanan akun', p: [
+      'Anggota wajib menjaga kerahasiaan nama pengguna dan kata sandi, serta tidak membagikannya kepada siapa pun.',
+      'Seluruh aktivitas melalui akun anggota dianggap dilakukan oleh anggota yang bersangkutan. Segera hubungi pengurus bila akun diduga disalahgunakan.' ] },
+    { h: 'Pasal 6 · Transparansi', p: [
+      'Koperasi menyampaikan laporan keuangan dan pengelolaan dana secara terbuka kepada anggota, termasuk dalam Rapat Anggota Tahunan.' ] },
+    { h: 'Pasal 7 · Perubahan ketentuan', p: [
+      'Syarat dan ketentuan dapat diperbarui oleh pengurus. Bila terjadi perubahan, anggota diminta menyetujui versi terbaru sebelum melanjutkan.' ] },
+    { h: 'Pasal 8 · Persetujuan elektronik', p: [
+      'Persetujuan melalui akun anggota pada aplikasi ini dicatat beserta waktu dan versinya, tersimpan dalam arsip dokumen anggota, dan berlaku sebagai persetujuan tertulis anggota.' ] }
+  ];
+  var PERNYATAAN = 'Saya telah membaca, memahami, dan menyetujui Pernyataan serta Syarat dan Ketentuan di atas.';
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  function isNas(){ return !!(window.AUTH && AUTH.loggedIn && AUTH.user && AUTH.user.role === 'nasabah' && AUTH.user.nasabahId); }
+  function nasOf(id){ try{ return (window.DB.nasabah || []).find(function(x){ return x.id === id; }) || null; }catch(e){ return null; } }
+  function arsip(){ if (!window.DB) return []; if (!Array.isArray(DB.arsipDokumen)) DB.arsipDokumen = []; return DB.arsipDokumen; }
+  function lsKey(id){ return 'rencoSK_' + SK_VERSI + '_' + id; }
+  function lsGet(id){ try{ return localStorage.getItem(lsKey(id)) === '1'; }catch(e){ return false; } }
+  function lsSet(id){ try{ localStorage.setItem(lsKey(id), '1'); }catch(e){} }
+  function naskahTeks(){
+    var o = [SK_JUDUL, 'Versi ' + SK_VERSI, ''];
+    NASKAH.forEach(function(b){ o.push(b.h); b.p.forEach(function(t){ o.push(t); }); o.push(''); });
+    o.push(PERNYATAAN);
+    return o.join('\n');
+  }
+  function sudahSetuju(id){
+    var n = nasOf(id);
+    if (n && n.syaratKetentuan && n.syaratKetentuan.versi === SK_VERSI) return true;
+    if (arsip().some(function(d){ return d.jenis === 'syarat-ketentuan' && d.kkId === id && d.versi === SK_VERSI; })) return true;
+    return false;
+  }
+  function tgl(iso){ try{ return new Date(iso).toLocaleString('id-ID', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' }); }catch(e){ return iso || '-'; } }
+  function persist(){
+    try{ if (typeof saveDB === 'function') saveDB(); }catch(e){}
+    try{ if (typeof window._doSync === 'function') setTimeout(function(){ window._doSync(); }, 100); }catch(e){}
+  }
+
+  function css(){
+    if (document.getElementById('rencoSKCss')) return;
+    var st = document.createElement('style'); st.id = 'rencoSKCss';
+    st.textContent =
+      '#rencoSK{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(6,20,12,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}'
+      + '#rencoSK .sk-card{width:100%;max-width:520px;max-height:94vh;display:flex;flex-direction:column;background:#fff;color:#1c2b22;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}'
+      + '#rencoSK .sk-h{padding:16px 18px 12px;background:linear-gradient(135deg,#0f3f24,#1d7a45);color:#fff}'
+      + '#rencoSK .sk-h b{display:block;font-size:17px;line-height:1.25}#rencoSK .sk-h span{display:block;font-size:12px;opacity:.85;margin-top:3px}'
+      + '#rencoSK .sk-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 18px;font-size:13.5px;line-height:1.55}'
+      + '#rencoSK .sk-body h4{margin:14px 0 4px;font-size:14px;color:#14532d}#rencoSK .sk-body h4:first-child{margin-top:0}#rencoSK .sk-body p{margin:0 0 6px;color:#3b4d42}'
+      + '#rencoSK .sk-f{padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #e6efe9;background:#f7faf8}'
+      + '#rencoSK label{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;font-weight:700;color:#1c2b22;cursor:pointer}'
+      + '#rencoSK input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:#1d7a45}'
+      + '#rencoSK .sk-b{display:flex;gap:10px;margin-top:12px}#rencoSK .sk-b button{border:0;border-radius:14px;padding:13px 10px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}'
+      + '#rencoSK .sk-ok{flex:1;color:#fff;background:linear-gradient(135deg,#0f3f24,#1d7a45)}#rencoSK .sk-ok:disabled{opacity:.4;cursor:not-allowed}'
+      + '#rencoSK .sk-out{background:#eaf0ec;color:#2f4a3b}'
+      + '#rencoSK .sk-hint{font-size:11.5px;color:#7a8a80;margin-top:8px;text-align:center}'
+      + 'html.renco-dark #rencoSK .sk-card{background:#101813;color:#e4efe8}html.renco-dark #rencoSK .sk-body p{color:#b7c9be}html.renco-dark #rencoSK .sk-body h4{color:#bfe8cf}'
+      + 'html.renco-dark #rencoSK .sk-f{background:#0b120e;border-color:#22332a}html.renco-dark #rencoSK label{color:#e4efe8}html.renco-dark #rencoSK .sk-out{background:#1d2b23;color:#cfe3d8}'
+      + '#rencoSKView{position:fixed;inset:0;z-index:2147483090;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(6,20,12,.65)}';
+    document.head.appendChild(st);
+  }
+
+  function naskahHTML(){
+    return NASKAH.map(function(b){ return '<h4>' + esc(b.h) + '</h4>' + b.p.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join(''); }).join('');
+  }
+
+  var tampil = false;
+  function tampilkan(id){
+    if (tampil || document.getElementById('rencoSK')) return;
+    tampil = true; css();
+    var n = nasOf(id), nama = n ? n.nama : (AUTH.user.nama || '');
+    var el = document.createElement('div'); el.id = 'rencoSK'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = '<div class="sk-card">'
+      + '<div class="sk-h"><b>' + esc(SK_JUDUL) + '</b><span>Versi ' + esc(SK_VERSI) + (nama ? ' · ' + esc(nama) : '') + '</span></div>'
+      + '<div class="sk-body">' + naskahHTML() + '</div>'
+      + '<div class="sk-f"><label><input type="checkbox" id="rencoSKcb"><span>' + esc(PERNYATAAN) + '</span></label>'
+      + '<div class="sk-b"><button type="button" class="sk-out" id="rencoSKout">Keluar</button><button type="button" class="sk-ok" id="rencoSKok" disabled>Setuju &amp; Lanjutkan</button></div>'
+      + '<div class="sk-hint">Persetujuan Anda tersimpan di arsip dokumen akun Anda.</div></div></div>';
+    document.body.appendChild(el);
+    var cb = document.getElementById('rencoSKcb'), ok = document.getElementById('rencoSKok');
+    cb.addEventListener('change', function(){ ok.disabled = !cb.checked; });
+    document.getElementById('rencoSKout').addEventListener('click', function(){
+      tampil = false; if (el.parentNode) el.parentNode.removeChild(el);
+      if (typeof authLogout === 'function') authLogout();
+    });
+    ok.addEventListener('click', function(){
+      if (!cb.checked) return;
+      var cur = nasOf(id), now = new Date().toISOString();
+      var nm = (cur && cur.nama) || AUTH.user.nama || '';
+      arsip().push({ id: 'dok_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kkId: id, jenis: 'syarat-ketentuan', judul: SK_JUDUL, versi: SK_VERSI, at: now, oleh: nm, pernyataan: PERNYATAAN, isi: naskahTeks() });
+      if (cur) cur.syaratKetentuan = { versi: SK_VERSI, at: now, oleh: nm };
+      lsSet(id); persist();
+      tampil = false; if (el.parentNode) el.parentNode.removeChild(el);
+      if (typeof showToast === 'function') showToast('✅ Syarat & ketentuan disetujui dan diarsipkan');
+    });
+  }
+
+  /* Pemeriksa: berjalan ringan; menampilkan layar persetujuan sekali bila nasabah masuk dan belum menyetujui versi terbaru */
+  function cek(){
+    try{
+      if (tampil || !isNas() || !window.DB) return;
+      var id = AUTH.user.nasabahId;
+      if (!nasOf(id)) return;                 // data belum termuat
+      if (sudahSetuju(id)) return;
+      tampilkan(id);
+    }catch(e){ console.warn('[SK]', e); }
+  }
+  setInterval(cek, 1500);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) cek(); });
+
+  /* ── Arsip dokumen per nasabah ── */
+  function daftarDok(kkId){
+    var l = arsip().filter(function(d){ return d.kkId === kkId; }).sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); });
+    if (!l.length){ var n = nasOf(kkId); if (n && n.syaratKetentuan) l.push({ id: 'sk_n', kkId: kkId, jenis: 'syarat-ketentuan', judul: SK_JUDUL, versi: n.syaratKetentuan.versi, at: n.syaratKetentuan.at, oleh: n.syaratKetentuan.oleh, isi: naskahTeks() }); }
+    return l;
+  }
+  function cari(kkId, did){ return daftarDok(kkId).filter(function(d){ return d.id === did; })[0]; }
+  window.rencoArsipDokLihat = function(kkId, did){
+    var d = cari(kkId, did); if (!d) return; css();
+    var el = document.createElement('div'); el.id = 'rencoSKView';
+    el.innerHTML = '<div class="sk-card" style="width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;background:#fff;color:#1c2b22;border-radius:22px;overflow:hidden">'
+      + '<div class="sk-h" style="padding:14px 18px;background:linear-gradient(135deg,#0f3f24,#1d7a45);color:#fff"><b style="display:block;font-size:16px">' + esc(d.judul) + '</b><span style="font-size:12px;opacity:.85">Versi ' + esc(d.versi) + ' · Disetujui ' + esc(tgl(d.at)) + '</span></div>'
+      + '<div class="sk-body" style="flex:1;overflow-y:auto;padding:14px 18px;font-size:13.5px;line-height:1.55;white-space:pre-wrap">' + esc(d.isi || naskahTeks()) + '</div>'
+      + '<div style="padding:12px 18px;display:flex;gap:10px;border-top:1px solid #e6efe9"><button type="button" data-k="x" style="flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;background:#eaf0ec;color:#2f4a3b;cursor:pointer">Tutup</button><button type="button" data-k="pdf" style="flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f3f24,#1d7a45);cursor:pointer">Unduh PDF</button></div></div>';
+    el.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button[data-k]');
+      if (b && b.getAttribute('data-k') === 'pdf'){ window.rencoArsipDokPdf(kkId, did); return; }
+      if ((b && b.getAttribute('data-k') === 'x') || e.target === el){ if (el.parentNode) el.parentNode.removeChild(el); }
+    });
+    document.body.appendChild(el);
+  };
+  window.rencoArsipDokPdf = function(kkId, did){
+    var d = cari(kkId, did); if (!d) return;
+    try{
+      var Cls = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (!Cls){ if (typeof showToast === 'function') showToast('PDF belum siap, coba lagi sebentar'); return; }
+      var doc = new Cls({ unit: 'mm', format: 'a4' }), M = 18, W = 210 - 2 * M, y = 20, n = nasOf(kkId);
+      function line(t, size, bold, gap){
+        doc.setFont(undefined, bold ? 'bold' : 'normal'); doc.setFontSize(size);
+        doc.splitTextToSize(String(t), W).forEach(function(r){ if (y > 280){ doc.addPage(); y = 20; } doc.text(r, M, y); y += size * 0.45 + 1.2; });
+        y += (gap || 0);
+      }
+      line('KOPERASI RENCO', 12, true, 0);
+      line(d.judul, 14, true, 1);
+      line('Versi ' + d.versi + ' · Anggota: ' + ((n && n.nama) || d.oleh || '-') + ' · ID: ' + kkId, 9.5, false, 3);
+      String(d.isi || naskahTeks()).split('\n').slice(2).forEach(function(t){
+        if (!t.trim()){ y += 2; return; }
+        var judulBagian = /^(Pernyataan Anggota|Pasal \d+)/.test(t);
+        line(t, judulBagian ? 11 : 10, judulBagian, 0);
+      });
+      y += 4; line('Status: Disetujui elektronik oleh ' + (d.oleh || (n && n.nama) || '-') + ' pada ' + tgl(d.at) + ' (versi ' + d.versi + ').', 10, true, 0);
+      doc.save('Syarat-Ketentuan-' + String((n && n.nama) || kkId).replace(/[^A-Za-z0-9]+/g, '-') + '-v' + d.versi + '.pdf');
+    }catch(e){ console.warn('[SK pdf]', e); if (typeof showToast === 'function') showToast('Gagal membuat PDF'); }
+  };
+  function blokArsip(kkId){
+    var l = daftarDok(kkId);
+    var rows = l.length ? l.map(function(d){
+      return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(0,0,0,.07)"><div style="font-size:22px">📄</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800">' + esc(d.judul) + '</div><div style="font-size:11.5px;color:var(--text-soft,#6b7a70)">Versi ' + esc(d.versi) + ' · Disetujui ' + esc(tgl(d.at)) + '</div></div>'
+        + '<button type="button" onclick="rencoArsipDokLihat(\'' + esc(kkId) + '\',\'' + esc(d.id) + '\')" style="border:1.5px solid rgba(29,122,69,.35);background:transparent;color:#1d7a45;border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer">Lihat</button></div>';
+    }).join('') : '<div style="padding:10px 0;font-size:12.5px;color:var(--text-soft,#6b7a70)">Belum menyetujui syarat &amp; ketentuan.</div>';
+    return '<div id="rencoArsipDok" style="margin:0 16px 16px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(29,122,69,.22);background:rgba(29,122,69,.05)"><div style="font-size:14px;font-weight:900;color:#14532d;margin-bottom:2px">📁 Arsip Dokumen</div>' + rows + '</div>';
+  }
+  function pasangDetail(){
+    if (typeof window.showDetailNasabah !== 'function' || window.showDetailNasabah._sk) return false;
+    var orig = window.showDetailNasabah;
+    var f = function(id){
+      var r = orig.apply(this, arguments);
+      try{
+        var c = document.getElementById('detailNasabahContent');
+        if (c && id){ var old = document.getElementById('rencoArsipDok'); if (old) old.remove(); c.insertAdjacentHTML('beforeend', blokArsip(id)); }
+      }catch(e){ console.warn('[SK arsip]', e); }
+      return r;
+    };
+    f._sk = 1; window.showDetailNasabah = f; return true;
+  }
+  if (!pasangDetail()) setTimeout(pasangDetail, 1500);
+  window.rencoSyaratKetentuan = { versi: SK_VERSI, naskah: naskahTeks, tampilkan: function(){ if (isNas()) tampilkan(AUTH.user.nasabahId); }, dokumen: daftarDok };
 })();
 </script>
 <script id="renco-img-lazy">
@@ -99325,4 +99763,24 @@ html body #app #page-keuangan #keuanganGridInner .keu-ad-slot.solo .keu-ad-tag{ 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<style id="renco-nav-slim-v1">
+/* Nav utama: ramping, ikon seragam, nonaktif abu-abu */
+html body #app .bottom-nav#bottomNavKoperasi{min-height:58px !important;padding:6px 6px 5px !important;border-radius:30px !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item{gap:2px !important;padding:0 0 3px !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item .nav-icon{height:24px !important;width:auto !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item .nav-icon svg{width:22px !important;height:22px !important;stroke-width:1.5 !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item.active .nav-icon svg{stroke-width:1.8 !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item .nav-label{font-size:10.5px !important;font-weight:500 !important;letter-spacing:.1px !important;line-height:1.2 !important;white-space:nowrap}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item.active .nav-label{font-size:10.5px !important;font-weight:700 !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item.active::after{width:26px !important;height:3px !important;bottom:-2px !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item[data-nav="keuangan"] .nav-icon{width:54px !important;height:54px !important;margin-top:-30px !important;box-shadow:0 0 0 5px #fff,0 10px 18px -6px rgba(4,35,26,.5) !important}
+html body #app .bottom-nav#bottomNavKoperasi .nav-item[data-nav="keuangan"] .nav-icon svg{width:26px !important;height:26px !important;stroke-width:1.7 !important}
+html:not(.renco-dark) body:not(.rp-theme) #app .bottom-nav#bottomNavKoperasi .nav-item:not(.active) .nav-icon,
+html:not(.renco-dark) body:not(.rp-theme) #app .bottom-nav#bottomNavKoperasi .nav-item:not(.active) .nav-label{color:#98a19d !important;filter:none !important}
+html:not(.renco-dark) body:not(.rp-theme) #app .bottom-nav#bottomNavKoperasi .nav-item[data-nav="keuangan"]:not(.active) .nav-icon{color:#fff !important}
+html:not(.renco-dark) body:not(.rp-theme) #app .bottom-nav#bottomNavKoperasi .nav-item[data-nav="keuangan"]:not(.active) .nav-label{color:#98a19d !important}
+html.renco-dark body:not(.rp-theme) #app .bottom-nav#bottomNavKoperasi .nav-item:not(.active):not([data-nav="keuangan"]) .nav-icon,
+html.renco-dark body:not(.rp-theme) #app .bottom-nav#bottomNavKoperasi .nav-item:not(.active) .nav-label{color:#6f7b76 !important}
+html.renco-dark body #app .bottom-nav#bottomNavKoperasi .nav-item[data-nav="keuangan"] .nav-icon{box-shadow:0 0 0 5px #101a15,0 10px 18px -6px rgba(0,0,0,.6) !important}
+</style>
 </body></html>
