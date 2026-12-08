@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.koperasirenco.app",
-        "sha256_cert_fingerprints": ["27:3F:A4:9D:CB:A3:12:5D:23:02:80:97:ED:6A:73:CB:4A:9F:37:7B:75:DA:EE:44:83:46:E0:D0:FE:EA:07:E8"]
-      }
-    }]
