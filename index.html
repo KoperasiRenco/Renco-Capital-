@@ -73619,8 +73619,21 @@ body.rp-theme #page-forum .forum-grid-btn.fgb-current .fgb-label{color:#ffd166}
     document.getElementById('rcInstallGuideOk').addEventListener('click',close);
   }
   function hideBtn(){ var b=document.getElementById('loginInstallBtn'); if(b) b.style.display='none'; }
+  /* Unduh APK langsung. Letakkan file APK sebagai aset Release GitHub dengan nama persis koperasi-renco.apk
+     (tautan /releases/latest/download/ selalu menunjuk APK dari Release terbaru). Kosongkan untuk kembali ke alur PWA. */
+  window.RC_APK_URL = window.RC_APK_URL || 'https://github.com/KoperasiRenco/Renco-Capital-/releases/latest/download/koperasi-renco.apk';
+  function downloadApk(){
+    try{
+      var a=document.createElement('a'); a.href=window.RC_APK_URL; a.download='koperasi-renco.apk'; a.rel='noopener';
+      a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },1500);
+      try{ if(typeof showToast==='function') showToast('⬇️ Mengunduh APK… buka file-nya setelah selesai, lalu izinkan "Instal aplikasi dari sumber ini".',5000); }catch(_){}
+      return true;
+    }catch(_){ return false; }
+  }
   window.rcInstallApp=function(){
     if(standalone()){ hideBtn(); return; }                 // sudah berjalan sebagai aplikasi
+    var _ua=navigator.userAgent||'', _inapp=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|WhatsApp|TikTok|Snapchat/i.test(_ua);
+    if(window.RC_APK_URL && /android/i.test(_ua) && !_inapp){ if(downloadApk()) return; }   // Android + browser biasa → unduh APK langsung
     var ev=window.__rcInstallEvt;
     if(ev && typeof ev.prompt==='function'){
       window.__rcInstallEvt=null;                           // prompt hanya bisa dipakai sekali
@@ -80624,8 +80637,11 @@ F('audit', 'Audit Transaksi RencoPay', '🔍', true, /\baudit\b|periksa transaks
   ['• Memudahkan admin **menelusuri dan memeriksa transaksi RencoPay**.', '• Hasil audit bisa diekspor ke **PDF**.', '• Hanya tampil di akun **admin**.'],
   [{ t: 'Buka Audit Transaksi', go: 'rp:audit', adm: true }], ['Menu RencoPay']);
 F('loginCepat', 'Login Cepat & Keamanan RencoPay', '🔐', false, /\b(login cepat|pin rencopay|biometrik|sidik jari|kunci rencopay|gerbang rencopay|keamanan rencopay)\b/, 'Muncul saat membuka **RencoPay**.',
-  ['• Nasabah diminta **PIN atau biometrik** sebelum masuk RencoPay.', '• Kalau offline, RencoPay tetap bisa dibuka dari cache; menu lain **butuh internet**.', '• PIN 6 angka dimasukkan lewat **papan angka di layar** (keyboard HP tidak muncul).', '• Di aplikasi Android layar penuh, setelah prompt sidik jari / Face ID atau usapan dari atas layar, **ketuk layar sekali** dan layar penuh kembali. Khusus aplikasi APK; di PWA dari Chrome fitur ini tidak aktif sehingga tulisan "Viewing full screen" tidak muncul.', '• Kalau sidik jari / Face ID perlu didaftarkan ulang, **PIN lama tidak perlu dibuat ulang**: isi password saja, kosongkan kolom PIN, lalu centang sidik jari / Face ID.', '• Pendaftaran biometrik tidak lagi terhapus otomatis karena galat sementara; hanya terhapus bila kunci di perangkat benar-benar hilang.'],
+  ['• Nasabah diminta **PIN atau biometrik** sebelum masuk RencoPay.', '• Kalau offline, RencoPay tetap bisa dibuka dari cache; menu lain **butuh internet**.', '• PIN 6 angka dimasukkan lewat **papan angka di layar** (keyboard HP tidak muncul).', '• Kalau sidik jari / Face ID perlu didaftarkan ulang, **PIN lama tidak perlu dibuat ulang**: isi password saja, kosongkan kolom PIN, lalu centang sidik jari / Face ID.', '• Pendaftaran biometrik tidak lagi terhapus otomatis karena galat sementara; hanya terhapus bila kunci di perangkat benar-benar hilang.'],
   [{ t: 'Buka RencoPay', go: 'nav:rencoPay' }], ['Akun & keamanan']);
+F('unduhApk', 'Unduh Aplikasi Android (APK)', '📲', false, /\b(unduh (aplikasi|apk)|download (aplikasi|apk)|apk|pasang aplikasi|instal aplikasi|install aplikasi)\b/, 'Tombol **Unduh Aplikasi Android** ada di halaman login (khusus HP Android).',
+  ['• Ketuk tombolnya, file **APK** langsung terunduh.', '• Buka file-nya, lalu izinkan **Instal aplikasi dari sumber ini** bila diminta.', '• Kalau dibuka dari WhatsApp/Facebook, buka dulu lewat **Chrome** (menu ⋮ → Buka di Chrome).', '• Sesudah terpasang, buka dari **ikon di layar utama**; data dan akun sama dengan di browser.'],
+  [], ['Akun & keamanan']);
 F('perangkatTerpercaya', 'Perangkat Terpercaya RencoPay', '📲', false, /\b(perangkat (baru|terpercaya|lama)|izinkan perangkat|kode pencocokan|setujui perangkat|ganti hp|hp baru|akun terpercaya)\b/, 'Muncul saat RencoPay dibuka dari **HP / perangkat baru**.',
   ['• Perangkat baru menampilkan **kode pencocokan 4 angka** dan otomatis lanjut setelah disetujui (dicek tiap beberapa detik).', '• Di **perangkat lama**, muncul banner **"Perangkat baru minta izin RencoPay"**; ketuk **Tinjau**, buka RencoPay, cocokkan kode, ketuk **Izinkan**, lalu masukkan **PIN**.', '• Izinkan **hanya jika kode sama** dan itu perangkat Anda sendiri. Jika bukan, ketuk **Tolak** lalu ganti password.', '• Tidak punya perangkat lama? Minta **admin koperasi** menyetujuinya. Maksimal **5 perangkat** terpercaya; tidak aktif 90 hari perlu konfirmasi ulang.'],
   [{ t: 'Buka RencoPay', go: 'nav:rencoPay' }], ['Akun & keamanan']);
@@ -101275,7 +101291,7 @@ window.urPublish = async function(){
     if(!c){
       c=document.createElement('button'); c.type='button'; c.id='lgUnduh'; c.className='lgb-card';
       c.style.cssText='width:100%;display:flex;align-items:center;text-align:left;font-family:inherit;cursor:pointer';
-      c.innerHTML='<span class="lgb-ic" style="display:flex;align-items:center;justify-content:center;flex-shrink:0">📲</span><span class="lgb-tx" style="display:flex;flex-direction:column;min-width:0"><b>Unduh Aplikasi Android</b><span>Pasang di layar utama HP Anda</span></span>';
+      c.innerHTML='<span class="lgb-ic" style="display:flex;align-items:center;justify-content:center;flex-shrink:0">📲</span><span class="lgb-tx" style="display:flex;flex-direction:column;min-width:0"><b>Unduh Aplikasi Android</b><span>Unduh file APK, lalu pasang</span></span>';
       c.addEventListener('click',function(e){ e.stopPropagation(); window.rcInstallApp&&window.rcInstallApp(); });
     }
     list.appendChild(c);
@@ -101283,45 +101299,6 @@ window.urPublish = async function(){
   window.addEventListener('appinstalled',function(){ if(window.__rpInstalling) return; installed=true; sync(); });
   if(window.MutationObserver) new MutationObserver(sync).observe(gate,{childList:true,subtree:true});
   sync();
-})();
-</script>
-<script>
-/* Layar penuh APK pulih saat bilah sistem muncul (setelah prompt biometrik / usapan dari atas).
-   Chrome hanya mengizinkan requestFullscreen() dari sentuhan pengguna, jadi pemulihan terjadi pada SENTUHAN PERTAMA
-   setelah bilah muncul, dengan jeda 3 detik supaya tidak berkedip. Hanya aktif di mode fullscreen.
-   Catatan: tulisan "Viewing full screen" berasal dari Chrome, ukurannya tidak bisa diubah oleh web. */
-(function(){
-  try{
-    var cr=navigator.credentials;
-    if(cr) ['get','create'].forEach(function(m){
-      var orig=cr[m]; if(typeof orig!=='function') return;
-      cr[m]=function(){
-        var p=orig.apply(cr,arguments);
-        var mark=function(){ window.__rcBioAt=Date.now(); };
-        try{ if(p&&p.then) p.then(mark,mark); }catch(e){}
-        return p;
-      };
-    });
-  }catch(e){}
-  function inFsApp(){ try{ return !!(window.matchMedia&&matchMedia('(display-mode: fullscreen)').matches); }catch(e){ return false; } }
-  /* Hanya untuk APK (TWA): dikenali dari referrer 'android-app://'. PWA yang dipasang dari Chrome TIDAK memakai pemulihan ini,
-     jadi tulisan "Viewing full screen" tidak pernah muncul di PWA. */
-  function isApk(){ try{ if((document.referrer||'').indexOf('android-app://')===0) sessionStorage.setItem('rc_twa','1'); return sessionStorage.getItem('rc_twa')==='1'; }catch(e){ return false; } }
-  isApk();
-  var lastFs=0;
-  function barsShown(){ try{ return (screen.height-window.innerHeight)>20; }catch(e){ return false; } }
-  document.addEventListener('pointerdown',function(e){
-    if(!inFsApp()||!isApk()||document.fullscreenElement||document.webkitFullscreenElement) return;
-    var t=window.__rcBioAt, afterBio=!!t&&(Date.now()-t<120000);
-    if(!afterBio&&!barsShown()) return;
-    var ae=document.activeElement;
-    if((e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]'))||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
-    if(Date.now()-lastFs<3000) return;
-    lastFs=Date.now(); window.__rcBioAt=0;
-    var el=document.documentElement, rq=el.requestFullscreen||el.webkitRequestFullscreen;
-    if(!rq) return;
-    try{ var r=rq.call(el,{navigationUI:'hide'}); if(r&&r.catch) r.catch(function(){}); }catch(x){}
-  },true);
 })();
 </script>
 </body></html>
