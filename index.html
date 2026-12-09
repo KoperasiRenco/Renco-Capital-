@@ -78147,6 +78147,8 @@ window._qlBio=function(){
     if(n==='NotAllowedError'||n==='AbortError'||n==='TimeoutError'){ msg('Sidik jari / Face ID tidak berhasil. Masukkan PIN Anda.'); if(typeof window._qlOpenPin==='function') window._qlOpenPin(); return; }
     /* salah konfigurasi sementara (mis. domain/HTTPS) → jangan hapus biometrik */
     if(n==='SecurityError'||n==='NotSupportedError'){ msg('Biometrik tidak didukung di halaman ini. Gunakan PIN.'); if(typeof window._qlOpenPin==='function') window._qlOpenPin(); return; }
+    /* galat sementara (bukan kunci hilang / gagal dekripsi) → jangan hapus pendaftaran biometrik */
+    if(!(e&&(e.message==='nokey'||n==='OperationError'))){ msg('Biometrik sedang tidak bisa dipakai. Masukkan PIN Anda.'); if(typeof window._qlOpenPin==='function') window._qlOpenPin(); return; }
     /* kredensial / kunci hilang → nonaktifkan biometrik saja, PIN tetap */
     delete d.bio; wr(d); idbDel('bio'); refreshRow();
     msg('⚠️ Biometrik perlu diaktifkan ulang (Profil → Login Cepat). Gunakan PIN.');
@@ -78186,8 +78188,12 @@ window._qlOpenSetup=function(opts){
   ['qlSetPw','qlSetPin','qlSetPin2'].forEach(function(id){ $(id).value=''; });
   $('qlSetErr').textContent=''; $('qlSetOff').style.display=(on&&!setupOpts)?'block':'none';
   $('qlSetSave').textContent=on?'Simpan':'Aktifkan'; $('qlSetBio').checked=false; $('qlSetBio').disabled=false;
+  try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}   // minta penyimpanan permanen sebelum kunci biometrik disimpan
+  var _lb=document.querySelectorAll('#qlSetOv .ql-lbl');
+  if(_lb[1]) _lb[1].textContent= on ? 'PIN baru (6 angka) — kosongkan untuk tetap pakai PIN lama' : 'PIN baru (6 angka)';
+  if(_lb[2]) _lb[2].textContent= on ? 'Ulangi PIN baru (kosongkan juga)' : 'Ulangi PIN';
   $('qlSetCancel').textContent=setupOpts?'Batal':'Nanti saja';
-  if(setupOpts) $('qlSetSub').textContent='Untuk membuka RencoPay, aktifkan PIN 6 angka dan sidik jari / Face ID di perangkat ini. Password disimpan terenkripsi, bukan teks biasa.';
+  if(setupOpts) $('qlSetSub').textContent= on ? 'PIN Anda masih aktif. Cukup isi password, kosongkan kolom PIN, lalu aktifkan sidik jari / Face ID.' : 'Untuk membuka RencoPay, aktifkan PIN 6 angka dan sidik jari / Face ID di perangkat ini. Password disimpan terenkripsi, bukan teks biasa.';
   bioAvailable().then(function(ok){
     $('qlBioWrap').style.display=ok?'flex':'none';
     if(setupOpts&&ok){ $('qlSetBio').checked=true; $('qlSetBio').disabled=true; }   // wajib untuk RencoPay
@@ -78201,15 +78207,21 @@ function saveSetup(){
   if(!pw) return bad('Isi password akun Anda.');
   var me=null; try{ me=usersLoad().find(function(x){ return AUTH.user.id ? x.id===AUTH.user.id : x.username===AUTH.user.username; }); }catch(e){}
   if(!me || !RCPW.verify(me,pw)) return bad('Password salah.');
-  if(!/^\d{6}$/.test(p1)) return bad('PIN harus 6 angka.');
-  if(p1!==p2) return bad('Kedua PIN tidak sama.');
-  if(/^(\d)\1{5}$/.test(p1) || p1==='123456' || p1==='654321') return bad('PIN terlalu mudah ditebak.');
+  /* PIN lama masih aktif + kolom PIN dikosongkan → PIN dipertahankan, hanya biometrik yang didaftarkan ulang */
+  var cur=rd(), keepPin=!!(cur && cur.pin && cur.username===me.username && !p1 && !p2);
+  if(keepPin && !wantBio) return bad('Isi PIN baru, atau centang sidik jari / Face ID.');
+  if(!keepPin){
+    if(!/^\d{6}$/.test(p1)) return bad('PIN harus 6 angka.');
+    if(p1!==p2) return bad('Kedua PIN tidak sama.');
+    if(/^(\d)\1{5}$/.test(p1) || p1==='123456' || p1==='654321') return bad('PIN terlalu mudah ditebak.');
+  }
   var btn=$('qlSetSave'); btn.disabled=true; btn.textContent='Menyimpan…'; err.textContent='';
   var salt=crypto.getRandomValues(new Uint8Array(16)), data={v:1,userId:me.id,username:me.username,nama:me.nama||me.username,fails:0};
+  if(keepPin){ data=Object.assign({},cur); delete data.bio; data.fails=0; }
   /* Biometrik diminta LEBIH DULU, langsung di dalam ketukan tombol (iOS/Safari menolak bila sudah lewat proses async) */
   var bioP=wantBio?bioCreate(me):null; if(bioP) bioP.catch(function(){});
-  pinKey(p1,salt).then(function(k){ return encWith(k,pw); }).then(function(e){
-    data.pin={salt:b64(salt),iv:e.iv,ct:e.ct};
+  (keepPin?Promise.resolve(null):pinKey(p1,salt).then(function(k){ return encWith(k,pw); })).then(function(e){
+    if(!keepPin) data.pin={salt:b64(salt),iv:e.iv,ct:e.ct};
     if(!wantBio) return null;
     return bioP.then(function(credId){
       return crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']).then(function(key){
@@ -78224,7 +78236,7 @@ function saveSetup(){
     try{ if(typeof renderUserProfile==='function') renderUserProfile(); }catch(e){}
     var sd=setupOpts; setupOpts=null; if(sd&&sd.onDone) setTimeout(sd.onDone,0);
   }).catch(function(e){
-    if(data.pin && wantBio && e && (e.name==='NotAllowedError'||e.name==='SecurityError'||e.name==='NotSupportedError')){
+    if(data.pin && wantBio && e && /^(NotAllowedError|SecurityError|NotSupportedError|InvalidStateError|UnknownError|NotReadableError|ConstraintError|AbortError|TimeoutError)$/.test(e.name||'')){
       // PIN tetap disimpan; hanya biometrik yang batal/gagal
       delete data.bio; wr(data); refreshRow(); $('qlSetOv').classList.remove('show');
       toast('PIN aktif. Biometrik tidak jadi diaktifkan.');
@@ -78302,6 +78314,7 @@ function rpgBack(){
   if(rpgOnRp() && typeof window.navTo==='function') window.navTo('home');
 }
 function rpgState(){
+  try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
   if(!CRYPTO_OK) return Promise.resolve('nosecure');
   var d=rd();
   if(!(d && d.pin && d.username===AUTH.user.username)) return Promise.resolve('setup');
@@ -78326,6 +78339,7 @@ function rpgBio(){
     /* sidik jari gagal / dibatalkan / tidak tersedia → langsung tawarkan PIN sebagai cadangan */
     if(n==='NotAllowedError'||n==='AbortError'||n==='TimeoutError'){ if(er) er.textContent='Sidik jari / Face ID tidak berhasil. Masukkan PIN Anda.'; rpgPin(); return; }
     if(n==='SecurityError'||n==='NotSupportedError'){ if(er) er.textContent='Biometrik tidak didukung di halaman ini. Gunakan PIN.'; rpgPin(); return; }
+    if(!(e&&(e.message==='nokey'||n==='OperationError'))){ if(er) er.textContent='Biometrik sedang tidak bisa dipakai. Masukkan PIN Anda.'; rpgPin(); return; }   // galat sementara: jangan hapus pendaftaran
     delete d.bio; wr(d); idbDel('bio'); refreshRow();   // kunci biometrik hilang → PIN tetap bisa dipakai, biometrik diaktifkan ulang nanti
     rpgMsg='⚠️ Biometrik perlu diaktifkan ulang. Gunakan PIN.'; rpgShow(); rpgPin();
   });
@@ -80610,7 +80624,7 @@ F('audit', 'Audit Transaksi RencoPay', '🔍', true, /\baudit\b|periksa transaks
   ['• Memudahkan admin **menelusuri dan memeriksa transaksi RencoPay**.', '• Hasil audit bisa diekspor ke **PDF**.', '• Hanya tampil di akun **admin**.'],
   [{ t: 'Buka Audit Transaksi', go: 'rp:audit', adm: true }], ['Menu RencoPay']);
 F('loginCepat', 'Login Cepat & Keamanan RencoPay', '🔐', false, /\b(login cepat|pin rencopay|biometrik|sidik jari|kunci rencopay|gerbang rencopay|keamanan rencopay)\b/, 'Muncul saat membuka **RencoPay**.',
-  ['• Nasabah diminta **PIN atau biometrik** sebelum masuk RencoPay.', '• Kalau offline, RencoPay tetap bisa dibuka dari cache; menu lain **butuh internet**.'],
+  ['• Nasabah diminta **PIN atau biometrik** sebelum masuk RencoPay.', '• Kalau offline, RencoPay tetap bisa dibuka dari cache; menu lain **butuh internet**.', '• PIN 6 angka dimasukkan lewat **papan angka di layar** (keyboard HP tidak muncul).', '• Di aplikasi Android layar penuh, setelah prompt sidik jari / Face ID atau usapan dari atas layar, **ketuk layar sekali** dan layar penuh kembali. Khusus aplikasi APK; di PWA dari Chrome fitur ini tidak aktif sehingga tulisan "Viewing full screen" tidak muncul.', '• Kalau sidik jari / Face ID perlu didaftarkan ulang, **PIN lama tidak perlu dibuat ulang**: isi password saja, kosongkan kolom PIN, lalu centang sidik jari / Face ID.', '• Pendaftaran biometrik tidak lagi terhapus otomatis karena galat sementara; hanya terhapus bila kunci di perangkat benar-benar hilang.'],
   [{ t: 'Buka RencoPay', go: 'nav:rencoPay' }], ['Akun & keamanan']);
 F('perangkatTerpercaya', 'Perangkat Terpercaya RencoPay', '📲', false, /\b(perangkat (baru|terpercaya|lama)|izinkan perangkat|kode pencocokan|setujui perangkat|ganti hp|hp baru|akun terpercaya)\b/, 'Muncul saat RencoPay dibuka dari **HP / perangkat baru**.',
   ['• Perangkat baru menampilkan **kode pencocokan 4 angka** dan otomatis lanjut setelah disetujui (dicek tiap beberapa detik).', '• Di **perangkat lama**, muncul banner **"Perangkat baru minta izin RencoPay"**; ketuk **Tinjau**, buka RencoPay, cocokkan kode, ketuk **Izinkan**, lalu masukkan **PIN**.', '• Izinkan **hanya jika kode sama** dan itu perangkat Anda sendiri. Jika bukan, ketuk **Tolak** lalu ganti password.', '• Tidak punya perangkat lama? Minta **admin koperasi** menyetujuinya. Maksimal **5 perangkat** terpercaya; tidak aktif 90 hari perlu konfirmasi ulang.'],
@@ -101269,6 +101283,45 @@ window.urPublish = async function(){
   window.addEventListener('appinstalled',function(){ if(window.__rpInstalling) return; installed=true; sync(); });
   if(window.MutationObserver) new MutationObserver(sync).observe(gate,{childList:true,subtree:true});
   sync();
+})();
+</script>
+<script>
+/* Layar penuh APK pulih saat bilah sistem muncul (setelah prompt biometrik / usapan dari atas).
+   Chrome hanya mengizinkan requestFullscreen() dari sentuhan pengguna, jadi pemulihan terjadi pada SENTUHAN PERTAMA
+   setelah bilah muncul, dengan jeda 3 detik supaya tidak berkedip. Hanya aktif di mode fullscreen.
+   Catatan: tulisan "Viewing full screen" berasal dari Chrome, ukurannya tidak bisa diubah oleh web. */
+(function(){
+  try{
+    var cr=navigator.credentials;
+    if(cr) ['get','create'].forEach(function(m){
+      var orig=cr[m]; if(typeof orig!=='function') return;
+      cr[m]=function(){
+        var p=orig.apply(cr,arguments);
+        var mark=function(){ window.__rcBioAt=Date.now(); };
+        try{ if(p&&p.then) p.then(mark,mark); }catch(e){}
+        return p;
+      };
+    });
+  }catch(e){}
+  function inFsApp(){ try{ return !!(window.matchMedia&&matchMedia('(display-mode: fullscreen)').matches); }catch(e){ return false; } }
+  /* Hanya untuk APK (TWA): dikenali dari referrer 'android-app://'. PWA yang dipasang dari Chrome TIDAK memakai pemulihan ini,
+     jadi tulisan "Viewing full screen" tidak pernah muncul di PWA. */
+  function isApk(){ try{ if((document.referrer||'').indexOf('android-app://')===0) sessionStorage.setItem('rc_twa','1'); return sessionStorage.getItem('rc_twa')==='1'; }catch(e){ return false; } }
+  isApk();
+  var lastFs=0;
+  function barsShown(){ try{ return (screen.height-window.innerHeight)>20; }catch(e){ return false; } }
+  document.addEventListener('pointerdown',function(e){
+    if(!inFsApp()||!isApk()||document.fullscreenElement||document.webkitFullscreenElement) return;
+    var t=window.__rcBioAt, afterBio=!!t&&(Date.now()-t<120000);
+    if(!afterBio&&!barsShown()) return;
+    var ae=document.activeElement;
+    if((e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]'))||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
+    if(Date.now()-lastFs<3000) return;
+    lastFs=Date.now(); window.__rcBioAt=0;
+    var el=document.documentElement, rq=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!rq) return;
+    try{ var r=rq.call(el,{navigationUI:'hide'}); if(r&&r.catch) r.catch(function(){}); }catch(x){}
+  },true);
 })();
 </script>
 </body></html>
