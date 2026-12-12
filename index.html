@@ -80639,7 +80639,7 @@ F('audit', 'Audit Transaksi RencoPay', '🔍', true, /\baudit\b|periksa transaks
 F('loginCepat', 'Login Cepat & Keamanan RencoPay', '🔐', false, /\b(login cepat|pin rencopay|biometrik|sidik jari|kunci rencopay|gerbang rencopay|keamanan rencopay)\b/, 'Muncul saat membuka **RencoPay**.',
   ['• Nasabah diminta **PIN atau biometrik** sebelum masuk RencoPay.', '• Kalau offline, RencoPay tetap bisa dibuka dari cache; menu lain **butuh internet**.', '• PIN 6 angka dimasukkan lewat **papan angka di layar** (keyboard HP tidak muncul).', '• Kalau sidik jari / Face ID perlu didaftarkan ulang, **PIN lama tidak perlu dibuat ulang**: isi password saja, kosongkan kolom PIN, lalu centang sidik jari / Face ID.', '• Pendaftaran biometrik tidak lagi terhapus otomatis karena galat sementara; hanya terhapus bila kunci di perangkat benar-benar hilang.'],
   [{ t: 'Buka RencoPay', go: 'nav:rencoPay' }], ['Akun & keamanan']);
-F('unduhApk', 'Unduh Aplikasi Android (APK)', '📲', false, /\b(unduh (aplikasi|apk)|download (aplikasi|apk)|apk|pasang aplikasi|instal aplikasi|install aplikasi)\b/, 'Tombol **Unduh Aplikasi Android** ada di halaman login (khusus HP Android).',
+F('unduhApk', 'Unduh Aplikasi Android (APK)', '📲', false, /\b(unduh (aplikasi|apk)|download (aplikasi|apk)|apk|pasang aplikasi|instal aplikasi|install aplikasi)\b/, 'Tombol **Download** (emas) ada di halaman login, khusus HP Android.',
   ['• Ketuk tombolnya, file **APK** langsung terunduh.', '• Buka file-nya, lalu izinkan **Instal aplikasi dari sumber ini** bila diminta.', '• Kalau dibuka dari WhatsApp/Facebook, buka dulu lewat **Chrome** (menu ⋮ → Buka di Chrome).', '• Sesudah terpasang, buka dari **ikon di layar utama**; data dan akun sama dengan di browser.'],
   [], ['Akun & keamanan']);
 F('perangkatTerpercaya', 'Perangkat Terpercaya RencoPay', '📲', false, /\b(perangkat (baru|terpercaya|lama)|izinkan perangkat|kode pencocokan|setujui perangkat|ganti hp|hp baru|akun terpercaya)\b/, 'Muncul saat RencoPay dibuka dari **HP / perangkat baru**.',
@@ -101276,9 +101276,45 @@ window.urPublish = async function(){
 })();
 </script>
 
+<style id="rc-apk-css">
+/* Tombol "Download" di halaman login: latar emas, tulisan & ikon hijau, tepi berkilau, animasi halus */
+@property --rcApkA{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+#loginGate #lgUnduh.rc-apk{ all:unset; box-sizing:border-box; display:inline-flex; align-items:center; gap:10px; align-self:center; flex-shrink:0;
+  height:46px; margin:4px auto 0; padding:0 22px 0 8px; border-radius:999px; cursor:pointer; position:relative; overflow:hidden; isolation:isolate;
+  font-family:inherit; font-size:15px; font-weight:800; letter-spacing:.4px; white-space:nowrap; color:#0d4a1f;
+  background:linear-gradient(135deg,#f9dc7a 0%,#e8b92f 48%,#c99512 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(120,80,0,.25);
+  -webkit-tap-highlight-color:transparent; transition:transform .18s cubic-bezier(.2,.9,.3,1.2), filter .18s ease;
+  animation:rcApkIn .7s cubic-bezier(.2,.9,.3,1.1) .25s both, rcApkGlow 3.6s ease-in-out 1.2s infinite; }
+/* tepi terang yang berputar pelan */
+#lgUnduh.rc-apk::before{ content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none; z-index:2;
+  background:conic-gradient(from var(--rcApkA),rgba(255,255,255,.15) 0deg,#fffbe6 55deg,rgba(255,255,255,.15) 120deg,rgba(255,255,255,.15) 230deg,#fffbe6 285deg,rgba(255,255,255,.15) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:rcApkSpin 6s linear infinite; }
+/* kilau yang menyapu */
+#lgUnduh.rc-apk::after{ content:""; position:absolute; top:-10%; bottom:-10%; width:34%; left:-50%; transform:skewX(-22deg); pointer-events:none; z-index:1;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); animation:rcApkShine 4.8s ease-in-out 1.8s infinite; }
+#loginGate #lgUnduh.rc-apk:active{ transform:scale(.94); filter:brightness(1.08); }
+#loginGate #lgUnduh.rc-apk:focus-visible{ outline:2px solid #0d4a1f; outline-offset:3px; }
+#lgUnduh .rc-apk-ic{ position:relative; z-index:3; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  background:rgba(255,255,255,.42); color:#0d4a1f; box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 1px 4px rgba(90,60,0,.25); animation:rcApkRing 2.8s ease-out 1.2s infinite; }
+#lgUnduh .rc-apk-ic svg{ width:17px; height:17px; display:block; }
+#lgUnduh .rc-apk-ar{ animation:rcApkBob 2.4s ease-in-out 1.5s infinite; }
+#lgUnduh .rc-apk-lb{ position:relative; z-index:3; color:#0d4a1f; text-shadow:0 1px 0 rgba(255,255,255,.45); }
+#lgUnduh.busy .rc-apk-ar{ animation:rcApkBobFast .55s ease-in-out infinite; }
+@keyframes rcApkIn{ from{ opacity:0; transform:translateY(14px) scale(.92); } to{ opacity:1; transform:none; } }
+@keyframes rcApkGlow{ 0%,100%{ box-shadow:0 8px 20px rgba(0,0,0,.30), 0 0 0 0 rgba(249,220,122,0), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(120,80,0,.25); }
+  50%{ box-shadow:0 8px 20px rgba(0,0,0,.30), 0 0 22px 3px rgba(249,220,122,.55), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 0 rgba(120,80,0,.25); } }
+@keyframes rcApkSpin{ to{ --rcApkA:360deg; } }
+@keyframes rcApkShine{ 0%,62%{ left:-50%; } 100%{ left:140%; } }
+@keyframes rcApkRing{ 0%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 0 rgba(13,74,31,.35); } 70%,100%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 9px rgba(13,74,31,0); } }
+@keyframes rcApkBob{ 0%,60%,100%{ transform:translateY(0); } 78%{ transform:translateY(2.2px); } 90%{ transform:translateY(-1px); } }
+@keyframes rcApkBobFast{ 0%,100%{ transform:translateY(-1.8px); } 50%{ transform:translateY(2.4px); } }
+@media (prefers-reduced-motion:reduce){ #loginGate #lgUnduh.rc-apk,#lgUnduh.rc-apk::before,#lgUnduh.rc-apk::after,#lgUnduh .rc-apk-ic,#lgUnduh .rc-apk-ar{ animation:none !important; } }
+</style>
 <script id="rc-unduh-android">
-/* Kartu "Unduh Aplikasi Android" di halaman 1 login. Hanya tampil di Android (browser), hilang bila sudah terpasang.
-   Memakai alur install PWA yang sudah ada (rcInstallApp). */
+/* Tombol "Unduh Aplikasi Android" di halaman 1 login. Hanya tampil di Android (browser), hilang bila sudah terpasang.
+   Memakai alur unduh APK / install PWA yang sudah ada (rcInstallApp). */
 (function(){
   var gate=document.getElementById('loginGate'); if(!gate||window._rencoPayOnly) return;
   if(!/android/i.test(navigator.userAgent||'')) return;
@@ -101289,10 +101325,15 @@ window.urPublish = async function(){
     if(app()){ if(c) c.remove(); return; }
     if(!list||(c&&c.parentNode===list)) return;
     if(!c){
-      c=document.createElement('button'); c.type='button'; c.id='lgUnduh'; c.className='lgb-card';
-      c.style.cssText='width:100%;display:flex;align-items:center;text-align:left;font-family:inherit;cursor:pointer';
-      c.innerHTML='<span class="lgb-ic" style="display:flex;align-items:center;justify-content:center;flex-shrink:0">📲</span><span class="lgb-tx" style="display:flex;flex-direction:column;min-width:0"><b>Unduh Aplikasi Android</b><span>Unduh file APK, lalu pasang</span></span>';
-      c.addEventListener('click',function(e){ e.stopPropagation(); window.rcInstallApp&&window.rcInstallApp(); });
+      c=document.createElement('button'); c.type='button'; c.id='lgUnduh'; c.className='rc-apk';
+      c.setAttribute('aria-label','Download Aplikasi Android (APK)');
+      c.innerHTML='<span class="rc-apk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rc-apk-ar"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/></g><path d="M5 20h14"/></svg></span><span class="rc-apk-lb">Download</span>';
+      c.addEventListener('click',function(e){
+        e.stopPropagation();
+        c.classList.add('busy'); setTimeout(function(){ c.classList.remove('busy'); },1600);
+        try{ if(navigator.vibrate) navigator.vibrate(8); }catch(_){}
+        window.rcInstallApp&&window.rcInstallApp();
+      });
     }
     list.appendChild(c);
   }
